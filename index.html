@@ -472,14 +472,31 @@ async function planRoute(){
   let n=0;for(const j of js){n++;if(!(j.geo===j.site&&j.lat)){upd('Finding address '+n+' of '+js.length+'…');const g=await geocode(j.site);if(!g)throw new Error('Could not find this address: '+j.site+'. Add the suburb and state, e.g. "12 Smith St, Parramatta NSW".');j.lat=g.lat;j.lon=g.lon;j.geo=j.site;save();await wait(1100)}pts.push({label:j.title||j.client||'Job',addr:j.site,lat:j.lat,lon:j.lon,job:j})}
   if(pts.length<2){rs.res={order:pts.map(p=>({...p,legKm:0,legMin:0,arr:tmin(p.job&&p.job.from)||480,dur:p.job?jdur(p.job):0})),totKm:0,totDrive:0,onSite:pts.reduce((a,p)=>a+(p.job?jdur(p.job):0),0)};rs.busy=false;rs.msg='';render();return}
   upd('Working out the best order…');
-  const co=pts.map(p=>p.lon.toFixed(6)+','+p.lat.toFixed(6)).join(';');
-  const r=await fetch('https://router.project-osrm.org/trip/v1/driving/'+co+'?roundtrip=false&source=first&destination=any&overview=false&steps=false');
-  if(!r.ok)throw new Error('The route service is busy. Try again in a minute.');const d=await r.json();
-  if(d.code!=='Ok'||!d.trips||!d.trips[0])throw new Error('The route service could not plan this route.');
-  const idx=pts.map((p,i)=>i).sort((a,b)=>d.waypoints[a].waypoint_index-d.waypoints[b].waypoint_index),legs=d.trips[0].legs;
-  const order=[];let t=base?tmin(rs.dep)||450:null,totKm=0,totDrive=0,onSite=0;
+  const mode=rs.mode||'best',OS='https://router.project-osrm.org';
+  let idx,legs;
+  if(mode==='best'){
+   const co=pts.map(p=>p.lon.toFixed(6)+','+p.lat.toFixed(6)).join(';');
+   const r=await fetch(OS+'/trip/v1/driving/'+co+'?roundtrip=false&source=first&destination=any&overview=false&steps=false');
+   if(!r.ok)throw new Error('The route service is busy. Try again in a minute.');const d=await r.json();
+   if(d.code!=='Ok'||!d.trips||!d.trips[0])throw new Error('The route service could not plan this route.');
+   idx=pts.map((p,i)=>i).sort((x,y)=>d.waypoints[x].waypoint_index-d.waypoints[y].waypoint_index);legs=d.trips[0].legs;
+  }else{
+   const co0=pts.map(p=>p.lon.toFixed(6)+','+p.lat.toFixed(6)).join(';');
+   const r0=await fetch(OS+'/table/v1/driving/'+co0+'?sources=0&annotations=distance');
+   if(!r0.ok)throw new Error('The route service is busy. Try again in a minute.');const d0=await r0.json();
+   if(d0.code!=='Ok'||!d0.distances||!d0.distances[0])throw new Error('The route service could not measure the distances.');
+   const dist=d0.distances[0],ji=pts.map((p,i)=>i).filter(i=>pts[i].job),dr=i=>dist[i]==null?0:dist[i],dd=i=>jdur(pts[i].job);
+   const cmp={far:(x,y)=>dr(y)-dr(x),near:(x,y)=>dr(x)-dr(y),big:(x,y)=>dd(y)-dd(x)||dr(x)-dr(y),small:(x,y)=>dd(x)-dd(y)||dr(x)-dr(y)}[mode]||((x,y)=>0);
+   ji.sort(cmp);idx=base?[0].concat(ji):ji;
+   const co=idx.map(i=>pts[i].lon.toFixed(6)+','+pts[i].lat.toFixed(6)).join(';');
+   if(idx.length>1){const r=await fetch(OS+'/route/v1/driving/'+co+'?overview=false&steps=false');
+    if(!r.ok)throw new Error('The route service is busy. Try again in a minute.');const d=await r.json();
+    if(d.code!=='Ok'||!d.routes||!d.routes[0])throw new Error('The route service could not plan this route.');legs=d.routes[0].legs}else legs=[];
+  }
+  const earliest=Math.min(...pts.filter(p=>p.job).map(p=>tmin(p.job.from)!=null?tmin(p.job.from):480));
+  const order=[];let t=base?tmin(rs.dep)||450:earliest,totKm=0,totDrive=0,onSite=0;
   idx.forEach((i,k)=>{const p=pts[i],lg=k>0?legs[k-1]:null,km=lg?lg.distance/1000:0,mn=lg?lg.duration/60:0;totKm+=km;totDrive+=mn;
-   if(k===0)t=p.job?(tmin(p.job.from)!=null?tmin(p.job.from):480):t;else t+=mn;
+   if(k>0)t+=mn;
    const dur=p.job?jdur(p.job):0;order.push({...p,legKm:km,legMin:mn,arr:t,dur});onSite+=dur;t+=dur});
   rs.res={order,totKm,totDrive,onSite,end:t};rs.msg='';
  }catch(e){rs.msg=(e&&e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message))?e.message:'Could not reach the route service. Check your internet and try again.'}
@@ -489,7 +506,7 @@ function route(){
  const js=routeJobs(),base=db.s.base||'',r=rs.res,fm=m=>m>=60?Math.floor(m/60)+'h '+(Math.round(m%60)?Math.round(m%60)+'m':''):Math.round(m)+' min';
  let out=`<h1>🗺️ Plan route</h1><p class="mu">${dsh(rd)} · ${js.length} job${js.length===1?'':'s'} with an address</p>
  <div class="card"><label>Start from (home or depot address)</label><input value="${esc(base)}" placeholder="e.g. 5 Example St, Sydney NSW" oninput="db.s.base=this.value" onchange="save()"><label>Leave at</label><input type="time" value="${esc(rs.dep)}" oninput="rs.dep=this.value"><p class="mu" style="margin:6px 0 0">Leave the start blank to begin at your earliest job.</p></div>
- <button class="btn p full" onclick="planRoute()" ${rs.busy?'disabled':''}>${rs.busy?'Working…':'Calculate best route'}</button><p id="rmsg" class="mu" style="margin:8px 0">${esc(rs.msg)}</p>`;
+ <label style="margin-top:4px">Arrange jobs by</label><select onchange="rs.mode=this.value;if(rs.res)planRoute()">${[['best','Best route (shortest driving)'],['far','Farthest first, then closer'],['near','Closest first, then farther'],['big','Biggest job first, then smaller'],['small','Smallest job first, then bigger']].map(x=>`<option value="${x[0]}" ${(rs.mode||'best')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><p class="mu" style="margin:6px 0 8px">Distance is measured from your start address, or from your earliest job if the start is blank. Job size is the time between its start and finish.</p><button class="btn p full" onclick="planRoute()" ${rs.busy?'disabled':''}>${rs.busy?'Working…':'Calculate best route'}</button><p id="rmsg" class="mu" style="margin:8px 0">${esc(rs.msg)}</p>`;
  if(r){out+=`<div class="card"><b>Total: ${r.totKm.toFixed(1)} km driving · ${fm(r.totDrive)} on the road</b><div class="mu">${fm(r.onSite)} on site${r.end?' · finish about '+hhmm(r.end):''}</div></div>`;
   r.order.forEach((o,k)=>{out+=`${k>0?`<div class="mu" style="text-align:center;margin:2px 0">⬇ ${o.legKm.toFixed(1)} km · ${fm(o.legMin)} drive</div>`:''}<div class="card"><b>${k+1}. ${esc(o.label)}</b><div class="mu">${esc(o.addr)}</div>${o.job?`<div class="mu">Arrive ${hhmm(o.arr)} · on site ${fm(o.dur)} · leave ${hhmm(o.arr+o.dur)}</div>`:`<div class="mu">Leave ${hhmm(rs.dep?tmin(rs.dep):450)}</div>`}</div>`});
   const stops=r.order.map(o=>o.addr);out+=`<a class="btn p full" style="margin-top:8px" target="_blank" rel="noopener" href="${mapsUrl(stops)}">📍 Open in Google Maps</a><button class="btn full" style="margin-top:8px" onclick="applyRoute()">🕒 Set job times to this order</button>`}
