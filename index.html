@@ -464,14 +464,14 @@ async function geocode(q){const r=await fetch('https://nominatim.openstreetmap.o
 function mapsUrl(stops){const q=s=>encodeURIComponent(s);if(!stops.length)return'';const o=stops[0],d=stops[stops.length-1],w=stops.slice(1,-1);return'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+q(o)+'&destination='+q(d)+(w.length?'&waypoints='+w.map(q).join('%7C'):'')}
 async function planRoute(){
  if(rs.busy)return;const js=routeJobs();if(!js.length){rs.msg='No jobs with an address on this day.';render();return}
- const base=(db.s.base||'').trim();rs.busy=true;rs.res=null;rs.msg='';
+ const base=(db.s.base||'').trim();rs.busy=true;rs.res=null;rs.msg='';let stage='address lookup service';
  const upd=t=>{rs.msg=t;const e=document.getElementById('rmsg');if(e)e.textContent=t};
  try{
   const pts=[];
   if(base){upd('Finding your start address…');let g=db.s.baseGeo&&db.s.baseGeo.q===base?db.s.baseGeo:null;if(!g){g=await geocode(base);if(!g)throw new Error('Could not find the start address: '+base);g.q=base;db.s.baseGeo=g;save();await wait(1100)}pts.push({label:'Start',addr:base,lat:g.lat,lon:g.lon,job:null})}
   let n=0;for(const j of js){n++;if(!(j.geo===j.site&&j.lat)){upd('Finding address '+n+' of '+js.length+'…');const g=await geocode(j.site);if(!g)throw new Error('Could not find this address: '+j.site+'. Add the suburb and state, e.g. "12 Smith St, Parramatta NSW".');j.lat=g.lat;j.lon=g.lon;j.geo=j.site;save();await wait(1100)}pts.push({label:j.title||j.client||'Job',addr:j.site,lat:j.lat,lon:j.lon,job:j})}
   if(pts.length<2){rs.res={order:pts.map(p=>({...p,legKm:0,legMin:0,arr:tmin(p.job&&p.job.from)||480,dur:p.job?jdur(p.job):0})),totKm:0,totDrive:0,onSite:pts.reduce((a,p)=>a+(p.job?jdur(p.job):0),0)};rs.busy=false;rs.msg='';render();return}
-  upd('Working out the best order…');
+  upd('Working out the best order…');stage='route service';
   const mode=rs.mode||'best',OS='https://router.project-osrm.org';
   let idx,legs;
   if(mode==='best'){
@@ -499,7 +499,7 @@ async function planRoute(){
    if(k>0)t+=mn;
    const dur=p.job?jdur(p.job):0;order.push({...p,legKm:km,legMin:mn,arr:t,dur});onSite+=dur;t+=dur});
   rs.res={order,totKm,totDrive,onSite,end:t};rs.msg='';
- }catch(e){rs.msg=(e&&e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message))?e.message:'Could not reach the route service. Check your internet and try again.'}
+ }catch(e){rs.msg=(e&&e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message))?e.message:'Could not reach the '+stage+'.'+(window.top!==window?' This does not work inside claude.ai. Open the app from your GitHub address instead.':' Check your internet and try again.')}
  rs.busy=false;render()}
 function applyRoute(){const r=rs.res;if(!r)return;const js=r.order.filter(o=>o.job);if(!confirm('Change the start and finish times of these '+js.length+' jobs to follow this order?'))return;js.forEach(o=>{o.job.from=hhmm(o.arr);o.job.to=hhmm(Math.min(o.arr+o.dur,1439))});save();toast('Job times updated');render()}
 function route(){
