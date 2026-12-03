@@ -142,8 +142,8 @@ const dfmt=s=>s?new Date(s+'T00:00').toLocaleDateString('en-AU',{day:'numeric',m
 function go(n,t){if(t)v.t=t;v.n=n;render()}
 function render(){
  const a=$('#app');
- a.innerHTML=`<div class="brand noprint">${db.s.logo?`<div class="logo has"><img src="${db.s.logo}" alt=""></div>`:'<div class="logo">✨</div>'}<div><b>${esc(db.s.name)}</b><span>Quotes, invoices and job materials</span></div></div>`+({list,edit,view,mat,set,cust,cedit,sched,jedit,email,sheet,quick,ask,svcs}[v.n])();
- const act=v.n==='ask'?'ask':v.n==='svcs'?'set':v.n==='list'?v.t:(v.n==='edit'||v.n==='view'||v.n==='email'||v.n==='sheet'||v.n==='quick')?cur.type:v.n==='cedit'?'cust':v.n==='jedit'?'sched':v.n;
+ a.innerHTML=`<div class="brand noprint">${db.s.logo?`<div class="logo has"><img src="${db.s.logo}" alt=""></div>`:'<div class="logo">✨</div>'}<div><b>${esc(db.s.name)}</b><span>Quotes, invoices and job materials</span></div></div>`+({list,edit,view,mat,set,cust,cedit,sched,jedit,email,sheet,quick,ask,svcs,route}[v.n])();
+ const act=v.n==='ask'?'ask':v.n==='svcs'?'set':v.n==='list'?v.t:(v.n==='edit'||v.n==='view'||v.n==='email'||v.n==='sheet'||v.n==='quick')?cur.type:v.n==='cedit'?'cust':v.n==='jedit'||v.n==='route'?'sched':v.n;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===act));
  scrollTo(0,0)}
 function list(){
@@ -455,9 +455,49 @@ function jcard(j,d){
 function cal(a,b){const t=today();let h='<div class="cal">'+['M','T','W','T','F','S','S'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat((a.getDay()+6)%7);
  for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1)){const d=iso(x),n=db.jobs.filter(j=>jon(j,d)).length;h+=`<b class="${d===t?'td':''}" onclick="newJob('${d}')">${x.getDate()}${n?`<s>${n}</s>`:''}</b>`}
  return h+'</div><p class="mu" style="margin:0">Tap a date to add a job on that day.</p>'}
+const tmin=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||'');return m?+m[1]*60+ +m[2]:null},hhmm=m=>{m=Math.max(0,Math.min(1439,Math.round(m)));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},wait=ms=>new Promise(r=>setTimeout(r,ms));
+let rd='',rs={dep:'07:30',res:null,busy:false,msg:''};
+function openRoute(d){rd=d;rs.res=null;rs.msg='';rs.busy=false;v.n='route';render()}
+function routeJobs(){return db.jobs.filter(j=>jon(j,rd)&&(j.site||'').trim()&&j.status!=='Cancelled').sort((p,q)=>(p.from||'00:00').localeCompare(q.from||'00:00'))}
+function jdur(j){const a=tmin(j.from),b=tmin(j.to);return a!=null&&b!=null&&b>a?b-a:60}
+async function geocode(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=au&q='+encodeURIComponent(q));if(!r.ok)throw new Error('geo');const a=await r.json();return a&&a[0]?{lat:+a[0].lat,lon:+a[0].lon}:null}
+function mapsUrl(stops){const q=s=>encodeURIComponent(s);if(!stops.length)return'';const o=stops[0],d=stops[stops.length-1],w=stops.slice(1,-1);return'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+q(o)+'&destination='+q(d)+(w.length?'&waypoints='+w.map(q).join('%7C'):'')}
+async function planRoute(){
+ if(rs.busy)return;const js=routeJobs();if(!js.length){rs.msg='No jobs with an address on this day.';render();return}
+ const base=(db.s.base||'').trim();rs.busy=true;rs.res=null;rs.msg='';
+ const upd=t=>{rs.msg=t;const e=document.getElementById('rmsg');if(e)e.textContent=t};
+ try{
+  const pts=[];
+  if(base){upd('Finding your start address…');let g=db.s.baseGeo&&db.s.baseGeo.q===base?db.s.baseGeo:null;if(!g){g=await geocode(base);if(!g)throw new Error('Could not find the start address: '+base);g.q=base;db.s.baseGeo=g;save();await wait(1100)}pts.push({label:'Start',addr:base,lat:g.lat,lon:g.lon,job:null})}
+  let n=0;for(const j of js){n++;if(!(j.geo===j.site&&j.lat)){upd('Finding address '+n+' of '+js.length+'…');const g=await geocode(j.site);if(!g)throw new Error('Could not find this address: '+j.site+'. Add the suburb and state, e.g. "12 Smith St, Parramatta NSW".');j.lat=g.lat;j.lon=g.lon;j.geo=j.site;save();await wait(1100)}pts.push({label:j.title||j.client||'Job',addr:j.site,lat:j.lat,lon:j.lon,job:j})}
+  if(pts.length<2){rs.res={order:pts.map(p=>({...p,legKm:0,legMin:0,arr:tmin(p.job&&p.job.from)||480,dur:p.job?jdur(p.job):0})),totKm:0,totDrive:0,onSite:pts.reduce((a,p)=>a+(p.job?jdur(p.job):0),0)};rs.busy=false;rs.msg='';render();return}
+  upd('Working out the best order…');
+  const co=pts.map(p=>p.lon.toFixed(6)+','+p.lat.toFixed(6)).join(';');
+  const r=await fetch('https://router.project-osrm.org/trip/v1/driving/'+co+'?roundtrip=false&source=first&destination=any&overview=false&steps=false');
+  if(!r.ok)throw new Error('The route service is busy. Try again in a minute.');const d=await r.json();
+  if(d.code!=='Ok'||!d.trips||!d.trips[0])throw new Error('The route service could not plan this route.');
+  const idx=pts.map((p,i)=>i).sort((a,b)=>d.waypoints[a].waypoint_index-d.waypoints[b].waypoint_index),legs=d.trips[0].legs;
+  const order=[];let t=base?tmin(rs.dep)||450:null,totKm=0,totDrive=0,onSite=0;
+  idx.forEach((i,k)=>{const p=pts[i],lg=k>0?legs[k-1]:null,km=lg?lg.distance/1000:0,mn=lg?lg.duration/60:0;totKm+=km;totDrive+=mn;
+   if(k===0)t=p.job?(tmin(p.job.from)!=null?tmin(p.job.from):480):t;else t+=mn;
+   const dur=p.job?jdur(p.job):0;order.push({...p,legKm:km,legMin:mn,arr:t,dur});onSite+=dur;t+=dur});
+  rs.res={order,totKm,totDrive,onSite,end:t};rs.msg='';
+ }catch(e){rs.msg=(e&&e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message))?e.message:'Could not reach the route service. Check your internet and try again.'}
+ rs.busy=false;render()}
+function applyRoute(){const r=rs.res;if(!r)return;const js=r.order.filter(o=>o.job);if(!confirm('Change the start and finish times of these '+js.length+' jobs to follow this order?'))return;js.forEach(o=>{o.job.from=hhmm(o.arr);o.job.to=hhmm(Math.min(o.arr+o.dur,1439))});save();toast('Job times updated');render()}
+function route(){
+ const js=routeJobs(),base=db.s.base||'',r=rs.res,fm=m=>m>=60?Math.floor(m/60)+'h '+(Math.round(m%60)?Math.round(m%60)+'m':''):Math.round(m)+' min';
+ let out=`<h1>🗺️ Plan route</h1><p class="mu">${dsh(rd)} · ${js.length} job${js.length===1?'':'s'} with an address</p>
+ <div class="card"><label>Start from (home or depot address)</label><input value="${esc(base)}" placeholder="e.g. 5 Example St, Sydney NSW" oninput="db.s.base=this.value" onchange="save()"><label>Leave at</label><input type="time" value="${esc(rs.dep)}" oninput="rs.dep=this.value"><p class="mu" style="margin:6px 0 0">Leave the start blank to begin at your earliest job.</p></div>
+ <button class="btn p full" onclick="planRoute()" ${rs.busy?'disabled':''}>${rs.busy?'Working…':'Calculate best route'}</button><p id="rmsg" class="mu" style="margin:8px 0">${esc(rs.msg)}</p>`;
+ if(r){out+=`<div class="card"><b>Total: ${r.totKm.toFixed(1)} km driving · ${fm(r.totDrive)} on the road</b><div class="mu">${fm(r.onSite)} on site${r.end?' · finish about '+hhmm(r.end):''}</div></div>`;
+  r.order.forEach((o,k)=>{out+=`${k>0?`<div class="mu" style="text-align:center;margin:2px 0">⬇ ${o.legKm.toFixed(1)} km · ${fm(o.legMin)} drive</div>`:''}<div class="card"><b>${k+1}. ${esc(o.label)}</b><div class="mu">${esc(o.addr)}</div>${o.job?`<div class="mu">Arrive ${hhmm(o.arr)} · on site ${fm(o.dur)} · leave ${hhmm(o.arr+o.dur)}</div>`:`<div class="mu">Leave ${hhmm(rs.dep?tmin(rs.dep):450)}</div>`}</div>`});
+  const stops=r.order.map(o=>o.addr);out+=`<a class="btn p full" style="margin-top:8px" target="_blank" rel="noopener" href="${mapsUrl(stops)}">📍 Open in Google Maps</a><button class="btn full" style="margin-top:8px" onclick="applyRoute()">🕒 Set job times to this order</button>`}
+ else if(js.length){const stops=(base?[base]:[]).concat(js.map(j=>j.site));out+=`<a class="btn full" target="_blank" rel="noopener" href="${mapsUrl(stops)}">📍 Open in Google Maps (current order)</a>`}
+ return out+`<button class="btn full" style="margin-top:10px" onclick="go('sched')">Back to schedule</button>`}
 function sched(){
  const[a,b]=range(),t=today(),days=[];for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1))days.push(iso(x));
- let body='';days.forEach(d=>{const js=db.jobs.filter(j=>jon(j,d)).sort((p,q)=>(p.from||'00:00').localeCompare(q.from||'00:00'));if(js.length)body+=`<h2>${d===t?'Today · ':''}${dsh(d)}</h2>`+js.map(j=>jcard(j,d)).join('')});
+ let body='';days.forEach(d=>{const js=db.jobs.filter(j=>jon(j,d)).sort((p,q)=>(p.from||'00:00').localeCompare(q.from||'00:00'));if(js.length)body+=`<h2>${d===t?'Today · ':''}${dsh(d)}</h2>`+(js.filter(j=>(j.site||'').trim()).length>=2||(db.s.base&&js.some(j=>(j.site||'').trim()))?`<button class="btn full" style="margin-bottom:8px" onclick="openRoute('${d}')">🗺️ Plan route for this day</button>`:'')+js.map(j=>jcard(j,d)).join('')});
  const inr=db.jobs.filter(j=>j.date<=iso(b)&&(j.end||j.date)>=iso(a)),od=sv==='today'?db.jobs.filter(j=>j.status!=='Done'&&(j.end||j.date)<t):[];
  const lab=sv==='today'?dsh(t):sv==='week'?dsh(iso(a))+' to '+dsh(iso(b)):a.toLocaleDateString('en-AU',{month:'long',year:'numeric'}),nv=sv!=='today';
  return `<h1>Job schedule</h1><div class="seg">${[['today','Today'],['week','This week'],['month','This month']].map(x=>`<button class="btn${sv===x[0]?' p':''}" onclick="sv='${x[0]}';so=0;render()">${x[1]}</button>`).join('')}</div>
