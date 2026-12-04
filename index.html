@@ -160,7 +160,7 @@ function edit(){
  const d=cur,st=d.type==='quote'?['Draft','Sent','Accepted','Declined']:['Unpaid','Paid'];
  return `<h1>${isNew?'New':'Edit'} ${d.type}</h1><div class="mu" style="margin:-6px 0 8px">${d.type==='invoice'?'Invoice':'Quote'} number: <b>${d.num||nextNum(d.type)}</b> (automatic)</div>
  <div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}<label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value"><label>Company name</label><input value="${esc(d.co)}" oninput="cur.co=this.value">
- <div class="grid"><div><label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"></div><div><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value"></div></div>
+ <label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value">
  <label>Address</label><input value="${esc(d.site)}" oninput="cur.site=this.value"><label>For (job description)</label><input value="${esc(d.ref)}" placeholder="e.g. Various Maintenance PO 1234" oninput="cur.ref=this.value"><label>WO number (work order)</label><input value="${esc(d.wo)}" oninput="cur.wo=this.value">
  <div class="grid"><div><label>Date</label><input type="date" value="${d.date}" oninput="cur.date=this.value"></div>
  <div><label>${d.type==='quote'?'Status':'Status'}</label><select onchange="cur.status=this.value">${st.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
@@ -279,7 +279,7 @@ function quickNew(){cur=mk('quote');cur.items=[];isNew=true;v.n='quick';render()
 function quick(){const d=cur;
  return `<h1>⚡ Quick quote</h1><div class="card">${db.cust.length?`<label>Saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
  <label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value">
- <div class="grid"><div><label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"></div><div><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value"></div></div>
+ <label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value">
  <label>Address</label><input value="${esc(d.site)}" oninput="cur.site=this.value"></div>
  <h2>Work and prices</h2><div class="card">${db.svc?`<div class="chips">${db.svc.filter(x=>x.name).map(x=>`<button class="chip" onclick="addSvc('${x.id}')">${esc(x.name)} <b>${fmt(x.price)}</b></button>`).join('')||'<span class="mu">No saved services yet.</span>'}</div><button class="btn full" style="margin-bottom:8px" onclick="svBack='quick';go('svcs')">Add or edit saved services</button>`:`<button class="btn p full" style="margin-bottom:8px" onclick="openPick()">+ Add product</button>`}
  ${d.items.map((it,i)=>lineRow(it,i)).join('')}<button class="btn full" onclick="addQ()">+ Add line</button>
