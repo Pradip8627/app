@@ -582,7 +582,7 @@ function sched(){
  ${body||`<p class="mu">No jobs scheduled for ${sv==='today'?'today':'this '+sv}. Tap “New job” to add one.</p>`}
  ${inr.length?`<button class="btn full" style="margin-top:12px" onclick="shareSched()">📤 Share this schedule</button>`:''}`}
 function jedit(){const j=jc;
- return `<h1>${jnew?'New':'Edit'} job</h1><div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickJ(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
+ return `<h1>${jnew?'New':'Edit'} job</h1>${jnew?'':j.status==='Cancelled'?`<button class="btn full" style="margin-bottom:10px" onclick="resched('${j.id}')">📅 Reschedule this job</button>`:`<button class="btn full" style="margin-bottom:10px;color:#fff;background:var(--bad);border-color:var(--bad)" onclick="cancelBox('${j.id}')">✖ Cancel this job and notify client</button>`}<div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickJ(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
  <label>Job</label><input value="${esc(j.title)}" placeholder="e.g. Repaint unit 4 hallway" oninput="jc.title=this.value">
  <label>Client</label><input value="${esc(j.client)}" oninput="jc.client=this.value"><label>Client mobile (for the On my way text)</label><input type="tel" value="${esc(j.phone||jphone(j))}" oninput="jc.phone=this.value">
  <label>Address</label><input value="${esc(j.site)}" oninput="jc.site=this.value">
@@ -591,7 +591,7 @@ function jedit(){const j=jc;
  <label>Status</label><select onchange="jc.status=this.value">${['Scheduled','In progress','Done','Cancelled'].map(x=>`<option ${x===j.status?'selected':''}>${x}</option>`).join('')}</select>
  <label>Linked quote or invoice</label><input value="${esc(j.doc)}" placeholder="e.g. INV-0007" oninput="jc.doc=this.value">
  <label>Notes</label><textarea oninput="jc.notes=this.value">${esc(j.notes)}</textarea></div>
- <div class="grid"><button class="btn" onclick="go('sched')">Cancel</button><button class="btn p" onclick="saveJ()">Save</button></div>${jnew?'':`${j.status==='Cancelled'?'':`<button class="btn full" style="margin-top:10px;color:var(--bad)" onclick="cancelBox('${j.id}')">✖ Cancel this job</button>`}<button class="btn d full" style="margin-top:10px" onclick="delJ()">Delete job</button>`}`}
+ <div class="grid"><button class="btn" onclick="go('sched')">Back</button><button class="btn p" onclick="saveJ()">Save</button></div>${jnew?'':`<button class="btn d full" style="margin-top:10px" onclick="delJ()">Delete job</button>`}`}
 function newJob(on){jc={id:Date.now().toString(36),title:'',client:'',site:'',date:on||today(),end:on||today(),from:'08:00',to:'10:00',status:'Scheduled',doc:'',notes:''};jnew=true;v.n='jedit';render()}
 function editJ(id){jc=Object.assign({},db.jobs.find(j=>j.id===id));jnew=false;v.n='jedit';render()}
 function jobFrom(){const d=cur;newJob();Object.assign(jc,{title:d.ref||((d.items.find(i=>i.desc)||{}).desc)||'',client:d.client,phone:d.phone||'',site:d.site,doc:d.num});render()}
