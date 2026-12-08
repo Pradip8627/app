@@ -435,7 +435,12 @@ async function makePdf(sc,q){
  const pg=[];for(let y=0,p=0;y<cv.height;p++){const e=cut(y,Math.min(y+ph,cv.height)),h=e-y,c=document.createElement('canvas');c.width=cv.width;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,h);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',q||.92),'JPEG',0,M,W,h*W/cv.width);pg.push([y,e]);y=e}
  const kk=cv.width/794,mm=W/cv.width;lks.forEach(l=>{const ly=l.y*kk,i=pg.findIndex(q=>ly>=q[0]&&ly<q[1]);if(i>=0){pdf.setPage(i+1);pdf.link(l.x*kk*mm,M+(ly-pg[i][0])*mm,l.w*kk*mm,l.h*kk*mm,{url:l.u})}});
  return new File([pdf.output('blob')],(cur.type==='invoice'?'Invoice-':'Quote-')+cur.num+'.pdf',{type:'application/pdf'})}
-function doPrint(){try{window.print()}catch(e){toast('Printing is blocked here. Use Save as PDF.')}}
+async function doPrint(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!ios||window.self!==window.top){try{window.print()}catch(e){toast('Printing is blocked here. Use Save as PDF.')}return}
+ toast('Getting your PDF ready…');let f;try{f=await makePdf(2,.9)}catch(e){try{window.print()}catch(x){toast('Could not make the PDF. Try again.')}return}
+ const u=URL.createObjectURL(f),o=overlay('<h3 style="margin:0 0 6px">Ready to print</h3><p class="mu" style="margin:0 0 12px">Tap Print, then choose your printer.</p><button class="btn p full" id="prn">🖨️ Print</button><a class="btn full" style="margin-top:8px" target="_blank" rel="noopener" href="'+u+'">Open PDF</a><button class="btn full" id="prx" style="margin-top:8px">Close</button>');
+ o.querySelector('#prx').onclick=()=>o.remove();
+ o.querySelector('#prn').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:f.name});else window.open(u,'_blank')}catch(e){if(!e||e.name!=='AbortError')toast('Tap Open PDF, then Share, then Print')}}}
 async function savePdf(){const b=$('#pdfs');if(b){b.disabled=true;b.textContent='Making PDF…'}
  try{const f=await makePdf(2,.9);let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(x){}
   if(dl){await dl.save({filename:f.name,data:f});toast('PDF saved.')}
