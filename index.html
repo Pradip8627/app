@@ -26,7 +26,7 @@ h1{font-size:22px;margin:8px 0 12px}h2{font-size:16px;margin:20px 0 8px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
 .r{text-align:right}
 .tag{display:block;font-size:12px;margin-top:2px;color:var(--mu)}
-.tag.Accepted,.tag.Paid{color:var(--ok)}.tag.Declined,.tag.Unpaid{color:var(--bad)}.tag.Sent{color:var(--ac)}
+.tag.Accepted,.tag.Paid{color:var(--ok)}.tag.Declined,.tag.Unpaid{color:var(--bad)}.tag.Sent{color:var(--ac)}.tag.Invoiced{color:#7c3aed}
 label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
 input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:11px;min-height:44px}
 textarea{min-height:80px}
@@ -45,7 +45,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
 .sum{display:flex;justify-content:space-between;padding:3px 0}.sum.t{font-weight:700;font-size:19px;border-top:2px solid var(--tx);margin-top:6px;padding-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav::-webkit-scrollbar{display:none}
-nav button{flex:1 0 62px;min-width:62px;border:0;background:none;color:var(--mu);font:inherit;font-size:10px;padding:6px 0;cursor:pointer;border-radius:10px;min-height:48px}
+nav button{flex:1 0 52px;min-width:52px;border:0;background:none;color:var(--mu);font:inherit;font-size:10px;padding:6px 0;cursor:pointer;border-radius:10px;min-height:48px}
 nav button i{display:block;font-style:normal;font-size:20px}
 nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
 .doc{background:#fff;color:#111;border-radius:14px;padding:18px;border:1px solid var(--bd)}
@@ -151,6 +151,7 @@ nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
 <button data-n="sched" onclick="go('sched')"><i>📅</i>Schedule</button>
 <button data-n="ask" onclick="openAsk()"><i>📩</i>Request</button>
 <button data-n="money" onclick="go('list',v.t||'quote')"><i>💰</i>Money</button>
+<button data-n="mat" onclick="go('mat')"><i>🧰</i>Materials</button>
 <button data-n="todo" onclick="go('todo')"><i>✅</i>To-do</button>
 <button data-n="dash" onclick="go('dash')"><i>📊</i>Dashboard</button>
 <button data-n="more" onclick="go('more')"><i>☰</i>More</button>
@@ -203,17 +204,18 @@ function go(n,t){if(t)v.t=t;v.n=n;render()}
 function render(){
  const a=$('#app');
  a.innerHTML=`<div class="brand noprint">${db.s.logo?`<div class="logo has"><img src="${db.s.logo}" alt=""></div>`:'<div class="logo">✨</div>'}<div><b>${esc(db.s.name)}</b><span>Quotes, invoices and job materials</span></div></div>`+({list,edit,view,mat,set,cust,cedit,sched,jedit,email,sheet,quick,ask,svcs,route,dash,todo,more}[v.n])();
- const act=v.n==='ask'?'ask':['list','edit','view','email','sheet','quick'].includes(v.n)?'money':['mat','cust','cedit','set','svcs','more'].includes(v.n)?'more':v.n==='jedit'||v.n==='route'?'sched':v.n;
+ const act=v.n==='ask'?'ask':['list','edit','view','email','sheet','quick'].includes(v.n)?'money':['cust','cedit','set','svcs','more'].includes(v.n)?'more':v.n==='jedit'||v.n==='route'?'sched':v.n;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===act));
  {const nv=document.querySelector('nav'),on=nv&&nv.querySelector('button.on');if(on)nv.scrollLeft=on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2}
  scrollTo(0,0)}
 function list(){
  const t=v.t,ds=db.docs.filter(d=>d.type===t&&(t!=='invoice'||ivMatch(d))).sort((a,b)=>b.created-a.created);
  return `<h1>${t==='quote'?'Quotes':'Invoices'}</h1><button class="btn p full" onclick="newDoc('${t}')">+ New ${t}</button>${t==='invoice'?ivTop():''}${t==='quote'?`<button class="btn full" style="margin:8px 0" onclick="quickNew()">⚡ Quick quote</button><div class="card"><b>📥 Quote from an enquiry</b><p class="mu" style="margin:4px 0 8px">Open the enquiry email, press and hold the Create_quote_in_app link and tap Copy Link. Then tap the blue button. Name, phone, email and suburb fill in for you.</p><button class="btn p full" onclick="fromClip()">📋 Paste copied link and create quote</button><input id="eql" style="margin-top:8px" placeholder="Or paste the link here" autocomplete="off" oninput="if(this.value.indexOf('#newquote?')>=0)fromLink()"></div>${fu()}`:''}`+
- (ds.length?ds.map(d=>`<div class="card row" onclick="openDoc('${d.id}')"><div><b>${d.num}</b> ${esc(d.client||'No name')}<div class="mu">${esc(d.site)} ${dfmt(d.date)}</div></div><div class="r"><b>${fmt(tot(d).total)}</b><span class="tag ${d.status}">${d.status}</span><div class="ra" style="flex-wrap:wrap">${d.type==='quote'?`<button class="mini" onclick="event.stopPropagation();statusBox('${d.id}')">Status ▾</button>`:''}${d.type==='quote'&&d.status==='Accepted'?`<button class="mini ok" onclick="event.stopPropagation();listSched('${d.id}')">📅 Schedule job</button>`:''}${d.type==='invoice'?(d.status!=='Paid'?`<button class="mini ok" onclick="event.stopPropagation();listPaid('${d.id}')">✓ Paid</button>`:`<button class="mini" onclick="event.stopPropagation();listUnpaid('${d.id}')">↩ Unpaid</button>`):''}<button class="mini bad" aria-label="Delete" onclick="event.stopPropagation();listDel('${d.id}')">🗑 Delete</button></div></div></div>`).join(''):`<p class="mu">${t==='invoice'&&db.docs.some(d=>d.type==='invoice')?'No invoices in this filter. Tap All to see every invoice.':'No '+t+'s yet. Tap “New '+t+'” to start one.'}</p>`)}
+ (ds.length?ds.map(d=>`<div class="card row" onclick="openDoc('${d.id}')"><div><b>${d.num}</b> ${esc(d.client||'No name')}<div class="mu">${esc(d.site)} ${dfmt(d.date)}</div></div><div class="r"><b>${fmt(tot(d).total)}</b><span class="tag ${d.status}">${d.status}</span><div class="ra" style="flex-wrap:wrap">${d.type==='quote'?`<button class="mini" onclick="event.stopPropagation();statusBox('${d.id}')">Status ▾</button>`:''}${d.type==='quote'&&d.status==='Accepted'?`<button class="mini ok" onclick="event.stopPropagation();listSched('${d.id}')">📅 Schedule job</button>`:''}${qInvBtn(d)}${d.type==='invoice'?(d.status!=='Paid'?`<button class="mini ok" onclick="event.stopPropagation();listPaid('${d.id}')">✓ Paid</button>`:`<button class="mini" onclick="event.stopPropagation();listUnpaid('${d.id}')">↩ Unpaid</button>`):''}<button class="mini bad" aria-label="Delete" onclick="event.stopPropagation();listDel('${d.id}')">🗑 Delete</button></div></div></div>`).join(''):`<p class="mu">${t==='invoice'&&db.docs.some(d=>d.type==='invoice')?'No invoices in this filter. Tap All to see every invoice.':'No '+t+'s yet. Tap “New '+t+'” to start one.'}</p>`)}
 function confirmBox(msg,okTxt,fn,bad){const o=document.createElement('div');o.className='cfm';o.innerHTML='<div role="dialog" aria-modal="true"><p></p><div class="grid"><button class="btn" id="cfn">Cancel</button><button class="btn p" id="cfy"></button></div></div>';o.querySelector('p').textContent=msg;const y=o.querySelector('#cfy');y.textContent=okTxt;if(bad)y.style.cssText='background:var(--bad);border-color:var(--bad);color:#fff';o.querySelector('#cfn').onclick=()=>o.remove();y.onclick=()=>{o.remove();fn()};o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);y.focus()}
+function qInvBtn(d){if(d.type!=='quote'||d.status!=='Invoiced')return'';const i=db.docs.find(x=>x.type==='invoice'&&x.fromQ===d.id);return i?`<button class="mini" onclick="event.stopPropagation();v.t='invoice';openDoc('${i.id}')">🧾 ${esc(i.num||'Invoice')}</button>`:''}
 function statusBox(id){const d=get(id);if(!d)return;const o=overlay('<p><b>Quote '+esc(d.num||'')+' status</b></p><div id="sbl" style="display:grid;gap:8px"></div><button class="btn full" id="sbc" style="margin-top:10px">Close</button>');
- ['Draft','Sent','Accepted','Declined'].forEach(x=>{const b=document.createElement('button');b.className='btn'+(x===d.status?' p':'');b.textContent=(x===d.status?'✓ ':'')+x;b.onclick=()=>{d.status=x;save();o.remove();toast('Marked as '+x.toLowerCase());render()};o.querySelector('#sbl').appendChild(b)});o.querySelector('#sbc').onclick=()=>o.remove()}
+ ['Draft','Sent','Accepted','Invoiced','Declined'].forEach(x=>{const b=document.createElement('button');b.className='btn'+(x===d.status?' p':'');b.textContent=(x===d.status?'✓ ':'')+x;b.onclick=()=>{d.status=x;save();o.remove();toast('Marked as '+x.toLowerCase());render()};o.querySelector('#sbl').appendChild(b)});o.querySelector('#sbc').onclick=()=>o.remove()}
 function listDel(id){const d=get(id);if(!d)return;confirmBox('Delete '+d.type+' '+(d.num||'')+' for '+(d.client||'No name')+'? This cannot be undone.','Yes, delete',()=>{db.docs=db.docs.filter(x=>x.id!==id);save();toast('Deleted');render()},1)}
 function listUnpaid(id){const d=get(id);if(!d)return;confirmBox('Change invoice '+(d.num||'')+' for '+(d.client||'No name')+' back to unpaid?','Yes, mark unpaid',()=>{d.status='Unpaid';save();toast('Marked as unpaid');render()})}
 function listPaid(id){const d=get(id);if(!d)return;confirmBox('Mark invoice '+(d.num||'')+' for '+(d.client||'No name')+' as paid?','Yes, mark paid',()=>{d.status='Paid';d.paidAt=today();save();toast('Marked as paid');render()})}
@@ -224,7 +226,7 @@ function mk(t,from){
 function newDoc(t){cur=mk(t);isNew=true;v.n='edit';render()}
 function openDoc(id){pendingVideo=null;cur=get(id);isNew=false;v.n='view';render()}
 function edit(){
- const d=cur,st=d.type==='quote'?['Draft','Sent','Accepted','Declined']:['Unpaid','Paid'];
+ const d=cur,st=d.type==='quote'?['Draft','Sent','Accepted','Invoiced','Declined']:['Unpaid','Paid'];
  return `<h1>${isNew?'New':'Edit'} ${d.type}</h1><div class="card" style="margin:0 0 8px"><label style="margin-top:0">${d.type==='invoice'?'Invoice':'Quote'} number</label><input value="${esc(d.numIn!=null?d.numIn:(d.num||nextNum(d.type)))}" autocapitalize="characters" oninput="cur.numIn=this.value"><p class="sm" style="margin:6px 0 0">Automatic. Only change it if you need a different number. The next numbers carry on from it.</p></div>
  <div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}<label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value"><label>Company name</label><input value="${esc(d.co)}" oninput="cur.co=this.value">
  <label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value">
@@ -252,12 +254,13 @@ function saveDoc(){
   const p=cur.type==='quote'?'Q-':'INV-',m=/^(.*?)(\d+)$/.exec(typed);cur.num=typed;if(m&&m[1].toLowerCase()===p.toLowerCase())db.n[cur.type]=Math.max(+db.n[cur.type]||1,+m[2]+1)}
  else if(isNew)cur.num=assignNum(cur.type);
  delete cur.numIn;
- autoC();if(cur.type==='invoice'&&cur.status==='Paid'&&!cur.paidAt)cur.paidAt=today();if(isNew){db.docs.push(cur);isNew=false}if(cur.jobId){const jb=db.jobs.find(x=>x.id===cur.jobId);if(jb){jb.doc=cur.num;jb.inv=cur.id}}
+ autoC();if(cur.type==='invoice'&&cur.status==='Paid'&&!cur.paidAt)cur.paidAt=today();if(cur.type==='invoice'&&cur.fromQ){const q0=get(cur.fromQ);if(q0&&q0.type==='quote'&&q0.status!=='Declined')q0.status='Invoiced'}if(isNew){db.docs.push(cur);isNew=false}if(cur.jobId){const jb=db.jobs.find(x=>x.id===cur.jobId);if(jb){jb.doc=cur.num;jb.inv=cur.id}}
  if(save())go('view')}
 function del(){confirmBox('Delete this '+cur.type+'? This cannot be undone.','Yes, delete',()=>{db.docs=db.docs.filter(d=>d!==cur);save();go('list',cur.type)},1)}
 function addMedia(files){const a=[...files],vd=a.find(f=>/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name)),im=a.filter(f=>f!==vd);if(vd)setVid(vd);if(im.length)addPh(im);else if(v.n==='view')render()}
 function addPh(files){
  let n=0;[...files].forEach(f=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cur.photos.push(c.toDataURL('image/jpeg',.65));URL.revokeObjectURL(u);if(++n===files.length){if(v.n==='view')save();render()}};im.onerror=()=>{if(++n===files.length)render()};im.src=u})}
+function docMsg(d){const s=db.s,first=(d.client||'').trim().split(/\s+/)[0]||'there';return (s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d)}
 function docText(d,nc){
  const t=tot(d),s=db.s,inv=d.type==='invoice',L=[s.name+(s.abn?' (ABN '+s.abn+')':''),(inv?'TAX INVOICE ':'QUOTATION ')+d.num,'Date: '+dfmt(d.date),'To: '+[d.client,d.co,d.site].filter(Boolean).join(', ')];
  if(d.ref)L.push('For: '+d.ref);if(d.wo)L.push('WO No: '+d.wo);
@@ -269,13 +272,12 @@ function docText(d,nc){
  if(d.notes)L.push('',d.notes);
  if(!nc)L.push('',[s.contact,s.phone,s.email,s.web].filter(Boolean).join(' | '));return L.join('\n')}
 function view(){
- const d=cur,t=tot(d),s=db.s,inv=d.type==='invoice',tx=encodeURIComponent(docText(d)),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),ph=(d.phone||'').replace(/[^\d+]/g,''),wa=ph.replace('+','').replace(/^0/,'61'),valid=d.valid||today(30);
+ const d=cur,t=tot(d),s=db.s,inv=d.type==='invoice',tx=encodeURIComponent(docMsg(d)),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),ph=(d.phone||'').replace(/[^\d+]/g,''),wa=ph.replace('+','').replace(/^0/,'61'),valid=d.valid||today(30);
  const long=x=>x?new Date(x+'T00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
  const kv=r=>`<table class="kv">${r.filter(x=>x[1]).map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`;
  const bare=u=>String(u||'').replace(/^https?:\/\//,'');
- return `<div class="noprint"><div class="grid" style="margin-bottom:8px"><button class="btn p" onclick="shareDoc()">📤 Share</button><button class="btn" onclick="doPrint()">🖨️ Print</button>
- <a class="btn" onclick="markSent()" href="sms:${ph}${ios?'&':'?'}body=${tx}" target="_blank" rel="noopener">💬 Text</a><button class="btn p" onclick="emailPdf()">📧 Email</button>
- <a class="btn" onclick="markSent()" href="https://wa.me/${wa}?text=${tx}" target="_blank" rel="noopener">🟢 WhatsApp</a><button class="btn" onclick="v.n='edit';render()">✏️ Edit</button></div>
+ return `<div class="noprint"><a class="btn p full" style="margin-bottom:8px" onclick="markSent()" href="sms:${ph}${ios?'&':'?'}body=${tx}" target="_blank" rel="noopener">💬 Text</a><div class="grid" style="margin-bottom:8px"><button class="btn" onclick="emailPdf()">📧 Email</button>
+ <a class="btn" onclick="markSent()" href="https://wa.me/${wa}?text=${tx}" target="_blank" rel="noopener">🟢 WhatsApp</a><button class="btn" onclick="shareDoc()">📤 Share</button><button class="btn" onclick="doPrint()">🖨️ Print</button></div><button class="btn full" style="margin-bottom:8px" onclick="v.n='edit';render()">✏️ Edit</button>
  <button class="btn full" id="pdfs" style="margin-bottom:10px" onclick="savePdf()">📄 Save as PDF</button><button class="btn full" style="margin-bottom:10px" onclick="v.n='sheet';render()">📋 Order sheet</button>${inv?`<button class="btn full" style="margin-bottom:10px" onclick="newDoc('invoice')">+ New invoice</button>`:''}${inv?'':`<button class="btn full" style="margin-bottom:10px" onclick="toInv()">Convert to invoice</button>`}
   <h2>Photos / video attachments</h2><div class="card"><label class="btn full" style="color:var(--tx);margin:0">📷 Add photos / video<input type="file" accept="image/*,video/*" multiple hidden onchange="addMedia(this.files);this.value=''"></label>
  <div id="vst" class="mu" style="margin:6px 0">${pendingVideo?'🎥 '+esc(pendingVideo.name)+' ('+(pendingVideo.size/1048576).toFixed(1)+' MB) will be attached':''}</div><div class="ph">${d.photos.map((p,i)=>`<div class="pw"><div class="pi"><img src="${p}" alt="Job photo ${i+1}"><button aria-label="Remove photo" onclick="rm('photos',${i})">✕</button></div><input class="pt" aria-label="Photo label" maxlength="30" placeholder="Label (e.g. Before)" value="${esc((d.ptag||[])[i]||'')}" oninput="cur.ptag=cur.ptag||[];cur.ptag[${i}]=this.value" onchange="save()"></div>`).join('')}</div></div>
@@ -300,11 +302,11 @@ function view(){
  <div class="cg"><span>📞 ${esc(s.phone)}</span><span>🌐 ${esc(bare(s.web))}</span><span>✉️ ${esc(s.email)}</span><span>ⓕ ${esc(bare(s.fb))}</span></div>${inv?'</div>':''}${inv?'':`<div class="tc"><b>Please note:</b><ol><li><b>Pricing Variations:</b> Pricing may vary if additional work or hidden issues are identified on-site.</li><li><b>Waste Disposal:</b> Off-site waste removal is excluded and available at an additional cost upon request.</li></ol></div>`}</div>`}
 function b64f(u,n){const a=u.split(','),bs=atob(a[1]),b=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)b[i]=bs.charCodeAt(i);return new File([b],n,{type:'image/jpeg'})}
 async function shareDoc(){
- const d=cur,data={title:`${d.type==='quote'?'Quote':'Invoice'} ${d.num}`,text:docText(d)};
+ const d=cur,data={title:`${d.type==='quote'?'Quote':'Invoice'} ${d.num}`,text:docMsg(d)};
  try{if(!navigator.share)throw 0;const files=d.photos.slice(0,5).map((p,i)=>b64f(p,`photo${i+1}.jpg`));
   if(files.length&&navigator.canShare&&navigator.canShare({files}))data.files=files;await navigator.share(data);markSent()}
  catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(data.text);toast('Copied. Paste it into any message.')}catch(x){toast('Use the Text, Email or WhatsApp buttons')}}}
-function toInv(){const n=mk('invoice',cur);n.num=assignNum('invoice');n.notes=n.notes||'';db.docs.push(n);cur.status='Accepted';save();cur=n;v.t='invoice';toast('Invoice created');render()}
+function toInv(){const q=cur,n=mk('invoice',cur);n.fromQ=q.id;n.num=assignNum('invoice');n.notes=n.notes||'';db.docs.push(n);q.status='Invoiced';save();cur=n;v.t='invoice';toast('Invoice created');render()}
 function addLine(){cur.items.push({desc:'',qty:1,price:0});render();const e=document.querySelectorAll('.it>input');e.length&&e[e.length-1].focus()}
 function addMat(){cur.mats.push({name:'',qty:'1',got:false});render();const e=document.querySelectorAll('input[placeholder^="e.g. Exterior"]');e.length&&e[e.length-1].focus()}
 let em=null;
@@ -371,8 +373,8 @@ function quickSave(send){
  v.n='view';render();
  if(send)shareDoc()}
 let ak={name:'',phone:'',email:'',msg:'',ed:false};
-const askMsg=()=>{return `*Hi,*\n\nThank you for getting in touch with ${db.s.name}. \n\nTo help us prepare your quote quickly, please describe the problem(s) and, if possible, send a few photos or a short video using the link below:\n\n${formLink()}\n\nThis helps us track your request and process it faster and more efficiently.\n\nKind regards,\n${db.s.name}`};
-function askHr(){const ph=(ak.phone||'').replace(/[^\d+]/g,''),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),m=encodeURIComponent(ak.msg);const bd=encodeURIComponent(ak.msg.replace(/\*/g,'')),au=encodeURIComponent(db.s.email||'');return{em:'https://mail.google.com/mail/?view=cm&fs=1'+(au?'&authuser='+au:'')+'&to='+encodeURIComponent(ak.email||'')+'&su='+encodeURIComponent('Please tell us about the problem – '+db.s.name)+'&body='+bd,sms:'sms:'+ph+(ios?'&':'?')+'body='+m,wa:'https://wa.me/'+digits(ph)+'?text='+m}}
+const askMsg=()=>{const f=(ak.name||'').trim().split(/\s+/)[0];return `Hi${f?' '+f:''},\n\nThank you for getting in touch with ${db.s.name}. \n\nTo help us prepare your quote quickly, please describe the problem(s) and, if possible, send a few photos or a short video using the link below:\n\n${formLink()}\n\nThis helps us track your request and process it faster and more efficiently.\n\nKind regards,\n${db.s.name}`};
+function askHr(){const ph=(ak.phone||'').replace(/[^\d+]/g,''),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),m=encodeURIComponent(ak.msg);const bd=encodeURIComponent(ak.msg.replace(/\*/g,'')),au=encodeURIComponent(db.s.email||'');return{em:'mailto:'+encodeURIComponent((ak.email||'').trim())+'?subject='+encodeURIComponent('Please tell us about the problem – '+db.s.name)+'&body='+bd,sms:'sms:'+ph+(ios?'&':'?')+'body='+m,wa:'https://wa.me/'+digits(ph)+'?text='+m}}
 function aup(){if(!ak.ed){ak.msg=askMsg();const t=$('#amsg');if(t)t.value=ak.msg}const h=askHr(),a=$('#a-sms'),b=$('#a-wa'),e=$('#a-em');if(e)e.href=h.em;if(a)a.href=h.sms;if(b)b.href=h.wa}
 function openAsk(){ak={name:'',phone:'',email:'',msg:'',ed:false};ak.msg=askMsg();v.n='ask';render()}
 function askPick(id){const c=db.cust.find(x=>x.id===id);if(!c)return;ak.name=c.name;ak.phone=c.phone||'';ak.email=c.email||'';if(!ak.ed)ak.msg=askMsg();render()}
@@ -380,8 +382,9 @@ function ask(){const h=askHr();
  return `<h1>📩 Request</h1><p class="mu">Send your client a link. They describe the problem and send you photos or a short video from their phone.</p><div class="card">${db.cust.length?`<label>Saved customer</label><select onchange="askPick(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
  <label>Client name</label><input value="${esc(ak.name)}" oninput="ak.name=this.value;aup()"><label>Mobile</label><input type="tel" value="${esc(ak.phone)}" oninput="ak.phone=this.value;aup()"><label>Email</label><input type="email" value="${esc(ak.email)}" oninput="ak.email=this.value;aup()">
  <label>Message</label><textarea id="amsg" style="min-height:140px" oninput="ak.msg=this.value;ak.ed=true;aup()">${esc(ak.msg)}</textarea></div>
- <a class="btn p full" id="a-em" style="margin-bottom:8px" href="${h.em}" target="_blank" rel="noopener" onclick="if(!(ak.email||'').trim()){toast('Add the client email first');return false}">📧 Reply</a>
- <div class="grid"><button class="btn" onclick="copyText(ak.msg)">📋 Copy message</button><a class="btn" id="a-sms" href="${h.sms}" target="_blank" rel="noopener" onclick="if(window.top!==window)copyText(ak.msg)">💬 Text</a><a class="btn" id="a-wa" href="${h.wa}" target="_blank" rel="noopener">🟢 WhatsApp</a></div>
+ <a class="btn p full" id="a-sms" style="margin-bottom:8px" href="${h.sms}" target="_blank" rel="noopener" onclick="if(!(ak.phone||'').trim()){toast('Add the client mobile first');return false}if(window.top!==window)copyText(ak.msg)">💬 Text</a>
+ <div class="grid" style="margin-bottom:8px"><a class="btn" id="a-em" href="${h.em}" onclick="if(!(ak.email||'').trim()){toast('Add the client email first');return false}">📧 Email</a><a class="btn" id="a-wa" href="${h.wa}" target="_blank" rel="noopener">🟢 WhatsApp</a></div>
+ <button class="btn full" onclick="copyText(ak.msg)">📋 Copy message</button>
  <button class="btn full" style="margin-top:10px" onclick="go('list','quote')">Back</button>`}
 function pickU(b){document.querySelectorAll('.urg button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('cu').value=b.dataset.v}
 let cf={files:[]},cmt='';
@@ -789,7 +792,7 @@ function doneInfo(j){if(j.status!=='Done')return'';const c=(j.costs||[]).reduce(
 function jobInvDoc(j){return db.docs.find(d=>d.type==='invoice'&&((j.inv&&d.id===j.inv)||(j.doc&&d.num===j.doc)))}
 function jobInv(id){const j=db.jobs.find(x=>x.id===id);if(!j)return;const ex=jobInvDoc(j);if(ex){openDoc(ex.id);return}
  const q=db.docs.find(d=>d.type==='quote'&&j.doc&&d.num===j.doc);let n;
- if(q){n=mk('invoice',q);if(q.status==='Draft'||q.status==='Sent')q.status='Accepted'}
+ if(q){n=mk('invoice',q);n.fromQ=q.id;if(q.status==='Draft'||q.status==='Sent')q.status='Accepted'}
  else{n=mk('invoice');n.client=j.client||'';n.phone=jphone(j);n.email=jemail(j);n.site=j.site||'';n.ref=j.title||'';n.items=[{desc:j.title||'',qty:1,price:0}]}
  n.jobId=j.id;cur=n;isNew=true;v.t='invoice';v.n='edit';save();render();toast(q?'Invoice made from quote '+q.num+'. Check it, then Save':'Add the price, then Save')}
 function jobInvJ(){if(jnew){toast('Save the job first');return}const i=db.jobs.findIndex(x=>x.id===jc.id);if(i>=0)db.jobs[i]=jc;save();jobInv(jc.id)}
@@ -851,7 +854,7 @@ function dStats(){const[a,b]=dpRange(),inP=x=>!!x&&x>=a&&x<=b,t=today();
  const mat=dj.reduce((s,j)=>s+(j.costs||[]).reduce((q,c)=>q+(+c.a||0),0),0);
  const kd=db.s.kmDay||{},ds=new Set(Object.keys(kd));db.jobs.forEach(j=>{if(j.status==='Done'&&j.km)ds.add(doneK(j))});
  let km=0;ds.forEach(d=>{if(d>t||!inP(d))return;km+=kd[d]!=null?+kd[d]:db.jobs.filter(j=>j.status==='Done'&&doneK(j)===d).reduce((s,j)=>s+(+j.km||0),0)});
- return{done:dj.length,resch,canc,q:qs.length,qv:sum(qs),qa:qs.filter(d=>d.status==='Accepted').length,i:iv.length,iv:sum(iv),paid:sum(iv.filter(d=>d.status==='Paid')),unpaid:sum(iv.filter(d=>d.status!=='Paid')),mins,timed,mat,km}}
+ return{done:dj.length,resch,canc,q:qs.length,qv:sum(qs),qa:qs.filter(d=>d.status==='Accepted'||d.status==='Invoiced').length,qi:qs.filter(d=>d.status==='Invoiced').length,qiv:sum(qs.filter(d=>d.status==='Invoiced')),i:iv.length,iv:sum(iv),paid:sum(iv.filter(d=>d.status==='Paid')),unpaid:sum(iv.filter(d=>d.status!=='Paid')),mins,timed,mat,km}}
 function dWeeks(){const out=[],s=new Date();s.setDate(s.getDate()-((s.getDay()+6)%7));s.setHours(0,0,0,0);for(let k=7;k>=0;k--){const a=new Date(s);a.setDate(s.getDate()-7*k);const b=new Date(a);b.setDate(a.getDate()+6);const A=iso(a),B=iso(b);out.push({l:a.getDate()+'/'+(a.getMonth()+1),n:db.jobs.filter(j=>j.status==='Done'&&doneK(j)>=A&&doneK(j)<=B).length})}return out}
 function dash(){const S=dStats(),t=today(),open=(db.todo||[]).filter(x=>!x.done),hi=open.filter(x=>x.pri==='high').length,od=open.filter(x=>x.due&&x.due<t).length,up=db.jobs.filter(j=>j.status!=='Done'&&j.status!=='Cancelled'&&(j.end||j.date)>=t&&j.date<=today(7)).length;
  const tile=(ic,lab,val,sub,cls,on)=>`<div class="xt ${cls||''}"${on?` onclick="${on}" style="cursor:pointer"`:''}><div class="xl">${ic} ${lab}</div><div class="xv">${val}</div>${sub?`<div class="xs">${sub}</div>`:''}</div>`;
@@ -863,6 +866,7 @@ function dash(){const S=dStats(),t=today(),open=(db.todo||[]).filter(x=>!x.done)
  ${tile('🔁','Rescheduled',S.resch,'','wn')}
  ${tile('✖','Cancelled',S.canc,'','bd')}
  ${tile('📝','Quoted',S.q,fmt(S.qv)+(S.qa?' · '+S.qa+' accepted':''),'',"go('list','quote')")}
+ ${tile('🔄','Quotes → invoices',S.qi,S.q?Math.round(S.qi/S.q*100)+'% of '+S.q+' quote'+(S.q===1?'':'s')+' · '+fmt(S.qiv):'no quotes yet','ok',"go('list','quote')")}
  ${tile('🧾','Invoiced',S.i,fmt(S.iv),'',"go('list','invoice')")}
  ${tile('🚗','Km travelled',S.km?S.km.toFixed(1):'0','from route plans and jobs','')}
  ${tile('⏱','Time spent',hmT(S.mins),S.done?(S.timed+' of '+S.done+' jobs timed'):'','')}
@@ -916,6 +920,7 @@ const SIGIMG='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQ
 const DISC0='Disclaimer: This email and any attachments transmitted herewith are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this communication in error, please notify the sender immediately and delete the email from your system. Any unauthorized use, dissemination, or reproduction of this email is strictly prohibited and may be unlawful. The views, opinions, and information expressed herein are those of the sender and do not necessarily reflect the official policy or position of the company.';
 const GREET2='Hi {name},\n\nPlease find your {doc} below.\nLet us know if you have any questions. Should you have any questions, please feel free to contact us.';
 const SIG2='Kind Regards\nPradip Dhakal\nSydney Shine Property Services PTY LTD\nABN 75628639510\nContact-0423219328\ninfo@sydneyshine.com.au\nwww.sydneyshine.com.au\n\nQuality Is Our Business!!!';
+try{(db.jobs||[]).forEach(j=>{if(!j.doc)return;const q=db.docs.find(d=>d.type==='quote'&&d.num===j.doc),iv=jobInvDoc(j);if(q&&iv){if(!iv.fromQ)iv.fromQ=q.id;if(q.status==='Draft'||q.status==='Sent'||q.status==='Accepted')q.status='Invoiced'}})}catch(e){}
 if(db.s.mailV!==3){if(!db.s.mailV)db.s.greet=GREET2;db.s.sig=SIG2;db.s.mailV=3}
 if(db.s.disc===undefined)db.s.disc=DISC0;if(db.s.discOn===undefined)db.s.discOn=true;if(db.s.sigImgOn===undefined)db.s.sigImgOn=true;
 function sigTxt(){const s=db.s;return String(s.sig||'')+(s.discOn!==false&&s.disc?'\n\n'+s.disc:'')}
@@ -957,7 +962,7 @@ addEventListener('scroll',adHide,{passive:true});
 function mseg(){return `<div class="seg noprint" style="margin-top:0;grid-template-columns:1fr 1fr"><button class="btn${v.t==='quote'?' p':''}" onclick="go('list','quote')">📝 Quotes</button><button class="btn${v.t==='invoice'?' p':''}" onclick="go('list','invoice')">🧾 Invoices</button></div>`}
 {const _l=list;list=function(){return mseg()+_l()};}
 function more(){const r=(i,t,s,f)=>`<div class="card row" onclick="${f}" style="cursor:pointer"><div><b>${i} ${t}</b><div class="mu">${s}</div></div><div class="r" style="font-size:22px;color:var(--mu)">›</div></div>`;
- return `<h1>More</h1>${r('🧰','Materials','Shopping lists and what to buy',"go('mat')")}${r('👥','Clients','Saved customers and their details',"go('cust')")}${r('⚙️','Settings','Business details, email, lock and sync',"go('set')")}`}
+ return `<h1>More</h1>${r('👥','Clients','Saved customers and their details',"go('cust')")}${r('⚙️','Settings','Business details, email, lock and sync',"go('set')")}`}
 let ivf='unpaid';
 const ivTot=d=>tot(d).total,ivOver=d=>d.status!=='Paid'&&d.due&&d.due<today();
 function ivMatch(d){return ivf==='all'||(ivf==='unpaid'&&d.status!=='Paid')||(ivf==='overdue'&&ivOver(d))||(ivf==='paid'&&d.status==='Paid')}
