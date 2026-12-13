@@ -464,7 +464,7 @@ async function savePdf(){const b=$('#pdfs');if(b){b.disabled=true;b.textContent=
  if(b){b.disabled=false;b.textContent='📄 Save as PDF'}}
 function gmailOpen(){const u=gmailHref(),g=$('#gst');if(g)g.innerHTML='PDF saved. <a class="btn p full" style="margin-top:8px" target="_blank" rel="noopener" href="'+esc(u)+'">Open Gmail and attach the PDF</a>';try{window.open(u,'_blank')}catch(e){}}
 async function sharePdf(){const b=$('#pdfb');if(b){b.disabled=true;b.textContent='Making PDF…'}
- try{const f=await makePdf(),first=(cur.client||'').trim().split(' ')[0]||'there',text=db.s.greet.replace('{name}',first).replace('{doc}',(cur.type==='invoice'?'invoice ':'quote ')+cur.num)+'\n\n'+sigTxt(),data={files:[f],title:em.su,text};
+ try{const f=await makePdf(),first=(cur.client||'').trim().split(' ')[0]||'there',sg=db.s,text=sg.greet.replace('{name}',first).replace('{doc}',(cur.type==='invoice'?'invoice ':'quote ')+cur.num).replace(/\bbelow\b/i,'attached')+'\n\nKind regards,\n'+[sg.contact,sg.name,sg.phone].filter(Boolean).join('\n'),data={files:[f],title:em.su,text};
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share(data);markSent()}catch(e){if(!e||e.name!=='AbortError')throw e}}
   else{let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(x){}
    if(dl){await dl.save({filename:f.name,data:f});toast('PDF saved. Attach it in your email.')}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('PDF saved. Attach it in your email.')}gmailOpen()}}
