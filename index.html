@@ -146,6 +146,8 @@ nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
 .sb.otw{color:var(--ac);border-color:var(--ac);background:rgba(18,58,110,.07)}.sb.late{color:#b36500;border-color:#e0a030;background:rgba(245,158,11,.13)}.sb.dn,.sb.ok{color:var(--ok);border-color:var(--ok);background:rgba(46,139,62,.09)}
 .slr{display:flex;justify-content:space-around;border-top:1px solid var(--bd);margin-top:10px;padding-top:4px}.sl{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--ac);padding:8px 6px;cursor:pointer;min-height:36px}.sl.x{color:var(--bad)}
 .dirb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:9px;background:var(--ok);color:#fff;font-size:14px;font-weight:700;text-decoration:none;margin-top:8px}
+.ht{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ht button{font:inherit;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;cursor:pointer}.ht b{display:block;font-size:20px}.ht span{font-size:12px;color:var(--mu)}.ht .w b{color:var(--bad)}
+.nr{display:flex;gap:10px;align-items:center;padding:12px;border-top:1px solid var(--bd)}.nr:first-child{border:0}.nr .n{flex:1;min-width:0;font-weight:600}.nr .s{font-size:12px;color:var(--mu);font-weight:400}
 @media print{body{background:#fff}nav,.noprint,#toast,.brand{display:none!important}#app{padding:0;max-width:none}.doc{border:0;padding:0}}
 .urg{display:grid;gap:8px;margin:6px 0 4px}.urg button{font:inherit;font-weight:700;min-height:46px;border-radius:10px;border:2px solid var(--uc);background:transparent;color:var(--uc);cursor:pointer}.urg button.on{background:var(--uc);color:#fff}
 /*pdf layout*/.pdfm .tt{grid-template-columns:1fr auto 1fr;text-align:initial;gap:0}.pdfm .tt span{display:block}.pdfm .bt{grid-template-columns:1fr minmax(0,300px)}.pdfm .sr{flex-direction:row}.pdfm .tb{width:240px;order:0}.pdfm .dt{justify-self:end}.pdfm .bx.qd,.pdfm .bx.qd.pr{width:240px}.pdfm .b1{font-size:38px}.pdfm .an b{font-size:10.5px}
@@ -157,12 +159,19 @@ nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
 #fab .fb{width:54px;height:54px;border-radius:50%;border:0;background:var(--ac);color:var(--acx);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #fab .fi{font:inherit;font-size:15px;font-weight:600;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .ivt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ivt>div{border-radius:12px;padding:10px 12px;border:1px solid var(--bd);background:var(--card)}.ivt small{display:block;color:var(--mu);font-size:12px}.ivt b{font-size:20px}
+.grip{flex:none;width:30px;align-self:stretch;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:22px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;margin:0 2px 0 -8px}.dragging{position:relative;z-index:20;box-shadow:0 10px 28px rgba(0,0,0,.28);background:var(--card);border-radius:12px;opacity:.97}.dragging .grip{cursor:grabbing}
+.grip.bar{width:100%;min-height:34px;justify-content:flex-start;margin:0 0 4px;font-size:15px;gap:6px;color:var(--mu);font-weight:600;border-radius:8px;background:var(--soft)}
+.grip.bar{background:none!important;min-height:22px!important;justify-content:center!important;margin:0 0 2px!important;font-size:20px!important;color:#9fb0bd!important;font-weight:400!important;border-radius:0}
+.doc td,.doc th,.doc .mu,.doc .kv td,.doc .bx{font-family:Arial,Helvetica,sans-serif!important;font-style:normal}.doc table:not(.kv) td{font-size:14px!important;font-weight:400;color:#111}
+.it{position:relative}.it>.grip.bar{position:absolute!important;right:7px;top:17px;width:26px!important;height:30px;min-height:0!important;margin:0!important;font-size:15px!important;opacity:.5;z-index:2}.it>.grip.bar+input,.it>.grip.bar+textarea{padding-right:38px}
+.skw{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.skb{display:flex;flex-wrap:wrap;gap:6px;padding:8px}.skb button{flex:1 1 auto;min-height:42px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font:inherit;font-weight:600;color:var(--tx);padding:0 10px}.skb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.skm{padding:0 10px 6px;color:var(--mu);font-size:14px}.skc{flex:1;min-height:0;overflow:auto;padding:0 8px;display:flex;justify-content:center}.skc canvas{width:100%;max-width:900px;height:auto;align-self:flex-start;border:1px solid var(--bd);border-radius:10px;background:#fff}.skp{position:absolute;left:8px;right:8px;bottom:78px;display:flex;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.skp[hidden]{display:none}.skp input{flex:1;min-width:0}.skf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 8px}
+.cfm>div[role=dialog]{max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <nav class="noprint">
-<button data-n="sched" onclick="go('sched')"><i>📅</i>Schedule</button>
+<button data-n="sched" onclick="go('sched')"><i>🏠</i>Home</button>
 <button data-n="ask" onclick="openAsk()"><i>📩</i>Request</button>
 <button data-n="money" onclick="go('list',v.t||'quote')"><i>💰</i>Money</button>
 <button data-n="mat" onclick="go('mat')"><i>🧰</i>Materials</button>
@@ -210,15 +219,17 @@ function save(){try{localStorage.setItem('ssps1',JSON.stringify(db));if(typeof s
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display='none',2800)}
 let v={n:'list',t:'quote'},cur=null,isNew=false;
 const get=id=>db.docs.find(d=>d.id===id);
-const tot=d=>{const sub=d.items.reduce((a,i)=>a+(+i.qty||0)*(+i.price||0),0),gst=d.gst?sub*.1:0;return{sub,gst,total:sub+gst}};
+const iM=i=>i.pm||((+i.qty||1)===1?'p':'q'),iLo=i=>iM(i)==='q'?(+i.qty||0)*(+i.price||0):(+i.price||0),iHi=i=>iM(i)==='r'?Math.max(+i.price2||0,+i.price||0):iLo(i);
+const rtx=(a,b)=>Math.abs(b-a)>.004?fmt(a)+' – '+fmt(b):fmt(a),iAmt=i=>iM(i)==='r'?rtx(iLo(i),iHi(i)):fmt(iLo(i));
+const tot=d=>{const sub=d.items.reduce((a,i)=>a+iLo(i),0),hi=d.items.reduce((a,i)=>a+iHi(i),0),g=d.gst?.1:0;return{sub,gst:sub*g,total:sub*(1+g),hi,rng:hi-sub>.004,subT:rtx(sub,hi),gstT:rtx(sub*g,hi*g),totalT:rtx(sub*(1+g),hi*(1+g))}};
 const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const today=(add=0)=>{const x=new Date();x.setDate(x.getDate()+add);return iso(x)};
 const dfmt=s=>s?new Date(s+'T00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'';
 function go(n,t){if(t)v.t=t;v.n=n;render()}
 function render(){
  const a=$('#app');
- a.innerHTML=`<div class="brand noprint">${db.s.logo?`<div class="logo has"><img src="${db.s.logo}" alt=""></div>`:'<div class="logo">✨</div>'}<div><b>${esc(db.s.name)}</b><span>Quotes, invoices and job materials</span></div></div>`+({list,edit,view,mat,set,cust,cedit,sched,jedit,email,sheet,quick,ask,svcs,route,dash,todo,more,van}[v.n])();
- const act=v.n==='ask'?'ask':['list','edit','view','email','sheet','quick'].includes(v.n)?'money':['cust','cedit','set','svcs','more'].includes(v.n)?'more':v.n==='jedit'||v.n==='route'?'sched':v.n==='van'?'mat':v.n;
+ a.innerHTML=`<div class="brand noprint">${db.s.logo?`<div class="logo has"><img src="${db.s.logo}" alt=""></div>`:'<div class="logo">✨</div>'}<div><b>${esc(db.s.name)}</b><span>Quotes, invoices and job materials</span></div></div>`+({list,edit,view,mat,set,cust,cedit,sched,jedit,email,sheet,quick,ask,svcs,route,dash,todo,more,van,profit,tax}[v.n])();
+ const act=v.n==='ask'?'ask':['list','edit','view','email','sheet','quick'].includes(v.n)?'money':['cust','cedit','set','svcs','more','profit','tax'].includes(v.n)?'more':v.n==='jedit'||v.n==='route'?'sched':v.n==='van'?'mat':v.n;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===act));
  {const nv=document.querySelector('nav'),on=nv&&nv.querySelector('button.on');if(on)nv.scrollLeft=on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2}
  scrollTo(0,0)}
@@ -242,21 +253,21 @@ function openDoc(id){pendingVideo=null;cur=get(id);isNew=false;v.n='view';render
 function edit(){
  const d=cur,st=d.type==='quote'?['Draft','Sent','Accepted','Invoiced','Declined']:['Unpaid','Paid'];
  return `<h1>${isNew?'New':'Edit'} ${d.type}</h1><div class="card" style="margin:0 0 8px"><label style="margin-top:0">${d.type==='invoice'?'Invoice':'Quote'} number</label><input value="${esc(d.numIn!=null?d.numIn:(d.num||nextNum(d.type)))}" autocapitalize="characters" oninput="cur.numIn=this.value"><p class="sm" style="margin:6px 0 0">Automatic. Only change it if you need a different number. The next numbers carry on from it.</p></div>
- <div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}<label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value"><label>Company name</label>${coFld('cur.co',d.co)}
+ <div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}<label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value"><label>Company name</label>${coFld('cur.co',d.co)}<label>Agent name</label><input value="${esc(d.agent||'')}" placeholder="Who you send it to" oninput="cur.agent=this.value">
  <label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value">
  <label>Address</label><input value="${esc(d.site)}" oninput="cur.site=this.value"><label>For (job description)</label><input value="${esc(d.ref)}" placeholder="e.g. Various Maintenance PO 1234" oninput="cur.ref=this.value"><label>WO number (work order)</label><input value="${esc(d.wo)}" oninput="cur.wo=this.value"><label>Client budget (private, not shown on the quote)</label><input value="${esc(d.budget||'')}" placeholder="e.g. $1,000 – $2,500" oninput="cur.budget=this.value">
  <div class="grid"><div><label>Date</label><input type="date" value="${d.date}" oninput="cur.date=this.value"></div>
  <div><label>${d.type==='quote'?'Status':'Status'}</label><select onchange="cur.status=this.value">${st.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
  ${d.type==='invoice'?`<label>Payment due</label><input type="date" value="${d.due}" oninput="cur.due=this.value">`:`<label>Valid until</label><input type="date" value="${d.valid||today(30)}" oninput="cur.valid=this.value">`}</div>
- <h2>Work and prices</h2><div class="card">${d.items.map((it,i)=>`<div class="it"><input placeholder="e.g. Pressure wash driveway" value="${esc(it.desc)}" oninput="cur.items[${i}].desc=this.value"><div class="g3"><label>Qty<input type="number" inputmode="decimal" value="${it.qty}" oninput="cur.items[${i}].qty=+this.value;ut()"></label><label>Price $<input type="number" inputmode="decimal" value="${it.price}" oninput="cur.items[${i}].price=+this.value;ut()"></label><button class="x" aria-label="Remove line" onclick="rm('items',${i})">✕</button></div></div>`).join('')}
+ <h2>Work and prices</h2><div class="card">${d.items.map((it,i)=>`<div class="it"><input placeholder="e.g. Pressure wash driveway" value="${esc(it.desc)}" oninput="cur.items[${i}].desc=this.value">${lineFld(it,i)}</div>`).join('')}
  <button class="btn full" onclick="addLine()">+ Add line</button>
  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" style="width:22px;min-height:22px" ${d.gst?'checked':''} onchange="cur.gst=this.checked;ut()"> Add 10% GST</label><div id="tot"></div></div>
- <h2>Materials needed</h2><div class="card">${d.mats.map((m,i)=>`<div class="it"><div class="g3" style="grid-template-columns:1fr 80px 44px"><label>Item<input value="${esc(m.name)}" placeholder="e.g. Exterior paint 10L" oninput="cur.mats[${i}].name=this.value"></label><label>Qty<input value="${esc(m.qty)}" oninput="cur.mats[${i}].qty=this.value"></label><button class="x" aria-label="Remove" onclick="rm('mats',${i})">✕</button></div><label>Buy from<select onchange="cur.mats[${i}].store=this.value">${Object.keys(MST).map(x=>`<option value="${x}" ${(m.store||'bunnings')===x?'selected':''}>${MST[x]}</option>`).join('')}</select></label></div>`).join('')}
+ <h2>Materials needed</h2><div class="card"><label style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" style="width:22px;min-height:22px" ${d.hideMats?'':'checked'} onchange="cur.hideMats=!this.checked;render()"> Show materials list to the client</label><p class="sm" style="margin:4px 0 8px">${d.hideMats?'Hidden from the client. Still here for you, your shopping list and your order sheet.':'Shown on the quote or invoice. Untick any item below to keep it private.'}</p>${d.mats.map((m,i)=>`<div class="it"><div class="g3" style="grid-template-columns:1fr 80px 44px"><label>Item<input value="${esc(m.name)}" placeholder="e.g. Exterior paint 10L" oninput="cur.mats[${i}].name=this.value"></label><label>Qty<input value="${esc(m.qty)}" oninput="cur.mats[${i}].qty=this.value"></label><button class="x" aria-label="Remove" onclick="rm('mats',${i})">✕</button></div><label>Buy from<select onchange="cur.mats[${i}].store=this.value">${Object.keys(MST).map(x=>`<option value="${x}" ${(m.store||'bunnings')===x?'selected':''}>${MST[x]}</option>`).join('')}</select></label>${d.hideMats?'':`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:22px;min-height:22px" ${m.hc?'':'checked'} onchange="cur.mats[${i}].hc=!this.checked"> Show this item to the client</label>`}</div>`).join('')}
  <button class="btn full" onclick="addMat()">+ Add material</button></div>
- <h2>Notes</h2><textarea placeholder="Terms, access notes, timing…" oninput="cur.notes=this.value">${esc(d.notes)}</textarea>
+ ${skEdit(d)}<h2>Notes</h2><textarea placeholder="Terms, access notes, timing…" oninput="cur.notes=this.value">${esc(d.notes)}</textarea>
  <div class="grid" style="margin-top:14px"><button class="btn" onclick="cancel()">Cancel</button><button class="btn p" onclick="saveDoc()">Save</button></div>
  ${isNew?'':`<button class="btn d full" style="margin-top:10px" onclick="del()">Delete ${d.type}</button>`}<script>ut()<\/script>`}
-function ut(){const e=$('#tot');if(!e)return;const t=tot(cur);e.innerHTML=`<div class="sum"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>${cur.gst?`<div class="sum"><span>GST</span><span>${fmt(t.gst)}</span></div>`:''}<div class="sum t"><span>Total</span><span>${fmt(t.total)}</span></div>`}
+function ut(){const e=$('#tot');if(!e)return;const t=tot(cur);e.innerHTML=`<div class="sum"><span>Subtotal</span><span>${t.subT}</span></div>${cur.gst?`<div class="sum"><span>GST</span><span>${t.gstT}</span></div>`:''}<div class="sum t"><span>Total</span><span>${t.totalT}</span></div>`}
 const _r=render;let rv='';
 render=function(){const y=scrollY,k=v.n+(v.t||'');_r();ut();initSig();scrollTo(0,rv===k?y:0);rv=k};
 function rm(k,i){cur[k].splice(i,1);if(k==='photos'&&cur.ptag)cur.ptag.splice(i,1);if(v.n==='view')save();render()}
@@ -274,15 +285,15 @@ function del(){confirmBox('Delete this '+cur.type+'? This cannot be undone.','Ye
 function addMedia(files){const a=[...files],vd=a.find(f=>/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name)),im=a.filter(f=>f!==vd);if(vd)setVid(vd);if(im.length)addPh(im);else if(v.n==='view')render()}
 function addPh(files){
  let n=0;[...files].forEach(f=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cur.photos.push(c.toDataURL('image/jpeg',.65));URL.revokeObjectURL(u);if(++n===files.length){if(v.n==='view')save();render()}};im.onerror=()=>{if(++n===files.length)render()};im.src=u})}
-function docMsg(d){const s=db.s,first=(d.client||'').trim().split(/\s+/)[0]||'there';return (s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d)}
+function docMsg(d){const s=db.s,first=gName(d);return (s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d)}
 function docText(d,nc){
  const t=tot(d),s=db.s,inv=d.type==='invoice',L=[s.name+(s.abn?' (ABN '+s.abn+')':''),(inv?'TAX INVOICE ':'QUOTATION ')+d.num,'Date: '+dfmt(d.date),'To: '+[d.client,(d.co||'').toUpperCase(),d.site].filter(Boolean).join(', ')];
- if(d.ref)L.push('For: '+d.ref);if(d.wo)L.push('WO No: '+d.wo);
- L.push('',...d.items.filter(i=>i.desc).map(i=>`• ${i.desc}  ${+i.qty} x ${fmt(i.price)} = ${fmt(i.qty*i.price)}`),'');
- if(d.gst)L.push('GST: '+fmt(t.gst));
- L.push('TOTAL: '+fmt(t.total)+(d.gst?' (includes GST)':''));
+ if(d.agent)L.push('Agent: '+d.agent);if(d.ref)L.push('For: '+d.ref);if(d.wo)L.push('WO No: '+d.wo);
+ L.push('',...d.items.filter(i=>i.desc).map(i=>`• ${i.desc}  ${iTxt(i)}`),'');
+ if(d.gst)L.push('GST: '+t.gstT);
+ L.push('TOTAL: '+t.totalT+(d.gst?' (includes GST)':''));
  if(inv)L.push('Due: '+dfmt(d.due),'','Please include the invoice number when paying.',...(s.bsb?['Account Name: '+s.bankName,'BSB: '+s.bsb,'Account No: '+s.acc]:[]));else L.push('Valid until: '+dfmt(d.valid||today(30)));
- if(d.mats.some(m=>m.name))L.push('','Materials:',...d.mats.filter(m=>m.name).map(m=>`- ${m.name} x${m.qty}`));
+ if(cm(d).length)L.push('','Materials:',...cm(d).map(m=>`- ${m.name} x${m.qty}`));
  if(d.notes)L.push('',d.notes);
  if(!nc)L.push('',[s.contact,s.phone,s.email,s.web].filter(Boolean).join(' | '));return L.join('\n')}
 function view(){
@@ -300,11 +311,11 @@ function view(){
  <div class="hd">${s.logo?`<img class="dl" src="${s.logo}" alt="">`:'<span></span>'}<div class="bn"><div class="b1">Sydney Shine</div><div class="b2">Property Services PTY LTD.</div><div class="b3">Quality Is Our Business!!!</div></div>
  <div class="lic"><div><span>ABN</span><b>${esc(s.abn)}</b></div><div><span>Contractor LIC</span><b>${esc(s.lic1)}</b></div><div><span>Security LIC</span><b>${esc(s.lic2)}</b></div></div></div>
  <div class="tt"><span></span><b class="ti">${inv?'TAX INVOICE':'QUOTATION'}</b><b class="dt">${long(d.date)}</b></div>
- <div class="two"><div class="bx"><h3>To</h3>${kv([['Name',d.client],['Company',(d.co||'').toUpperCase()],['Address',d.site],['Email',d.email],['Phone',d.phone]])}</div><div class="bx"><h3>Contact</h3>${kv([['Name',s.contact],['Phone',s.phone],['Email',s.email]])}</div></div>
+ <div class="two"><div class="bx"><h3>To</h3>${kv([['Name',d.client],['Agent',d.agent],['Company',(d.co||'').toUpperCase()],['Address',d.site],['Email',d.email],['Phone',d.phone]])}</div><div class="bx"><h3>Contact</h3>${kv([['Name',s.contact],['Phone',s.phone],['Email',s.email]])}</div></div>
  <div class="fr"><div class="fl">${d.ref?`<div><b>For</b> <span>${esc(d.ref)}</span></div>`:''}<div class="wo"><b>WO No:</b> <span>${esc(d.wo)}</span></div></div><div class="nb">${inv?'Invoice':'Quote'} No: <b style="font-weight:900">${esc(d.num)}</b></div></div>
- <table><tr><th>Description</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr>${d.items.filter(i=>i.desc||i.price).map(i=>`<tr><td>${esc(i.desc)}</td><td class="n">${+i.qty}</td><td class="n">${fmt(i.price)}</td><td class="n">${fmt(i.qty*i.price)}</td></tr>`).join('')}</table>
- <div class="sr"><div class="tb"><div class="sum"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>${d.gst?`<div class="sum"><span>GST (10%)</span><span>${fmt(t.gst)}</span></div>`:''}<div class="sum t"><span>Total</span><span>${fmt(t.total)}</span></div></div></div>
- ${d.mats.some(m=>m.name)?`<h2>Materials needed</h2><div class="mu">${d.mats.filter(m=>m.name).map(m=>`${esc(m.name)} × ${esc(m.qty)}`).join('<br>')}</div>`:''}
+ ${itTable(d)}
+ <div class="sr"><div class="tb"><div class="sum"><span>Subtotal</span><span>${t.subT}</span></div>${d.gst?`<div class="sum"><span>GST (10%)</span><span>${t.gstT}</span></div>`:''}<div class="sum t"><span>Total</span><span>${t.totalT}</span></div></div></div>
+ ${skHtml(d)}${cm(d).length?`<h2>Materials needed</h2><div class="mu">${cm(d).map(m=>`${esc(m.name)} × ${esc(m.qty)}`).join('<br>')}</div>`:''}
  ${d.notes?`<h2>Notes</h2><div class="mu">${esc(d.notes).replace(/\n/g,'<br>')}</div>`:''}
 
  ${d.photos.length?`<h2>Photos</h2><div class="ph">${d.photos.map((p,i)=>`<div><img src="${p}" alt="Job photo ${i+1}"></div>`).join('')}</div>`:''}
@@ -327,7 +338,7 @@ let em=null;
 const enc=encodeURIComponent;
 function gmUrl(nb){return 'https://mail.google.com/mail/?view=cm&fs=1&authuser='+enc(db.s.email)+'&to='+enc(em.to)+'&su='+enc(em.su)+(nb?'':'&body='+enc(em.body))}
 function upd(){const a=$('#gm'),b=$('#gm0');if(a)a.href=gmUrl();if(b)b.href=gmUrl(true)}
-function emailFor(){const d=cur,s=db.s,doc=d.type==='invoice'?'invoice':'quote',first=(d.client||'').trim().split(' ')[0]||'there';
+function emailFor(){const d=cur,s=db.s,doc=d.type==='invoice'?'invoice':'quote',first=gName(d);
  em={to:d.email||'',su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:s.greet.replace('{name}',first).replace('{doc}',doc+' '+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt()};v.n='email';render()}
 function email(){return `<h1>Email ${cur.type}</h1><div class="card"><label>From</label><input value="${esc(db.s.email)}" disabled><label>To</label><input type="email" value="${esc(em.to)}" oninput="em.to=this.value;upd()"><label>Subject</label><input value="${esc(em.su)}" oninput="em.su=this.value;upd()"><label>Message</label><textarea style="min-height:300px" oninput="em.body=this.value;upd()">${esc(em.body)}</textarea></div>
  <button class="btn p full" id="pdfb" style="margin-bottom:8px" onclick="sharePdf()">📎 Send as PDF (attach in Gmail)</button>
@@ -336,13 +347,13 @@ function email(){return `<h1>Email ${cur.type}</h1><div class="card"><label>From
  <p class="mu">Send as PDF: choose Gmail in the share sheet and the PDF is attached, with a short message from your greeting and signature. Designed email: tap Copy, open empty Gmail, then paste into the message. Attachments (PDF or photos) must be added in Gmail.</p>
  <button class="btn full" onclick="v.n='view';render()">Back</button>`}
 async function copyRich(){const d=cur,s=db.s,t=tot(d),inv=d.type==='invoice',td='style="padding:6px;border-bottom:1px solid #ddd"',tr='style="padding:6px;border-bottom:1px solid #ddd;text-align:right"';
- const rows=d.items.filter(i=>i.desc).map(i=>`<tr><td ${td}>${esc(i.desc)}</td><td ${tr}>${+i.qty}</td><td ${tr}>${fmt(i.price)}</td><td ${tr}>${fmt(i.qty*i.price)}</td></tr>`).join('');
+ const qc=d.items.some(i=>i.desc&&iM(i)==='q'),rows=d.items.filter(i=>i.desc).map(i=>`<tr><td ${td}>${esc(i.desc)}</td>${qc?(iM(i)==='q'?`<td ${tr}>${+i.qty}</td><td ${tr}>${fmt(i.price)}</td>`:`<td ${td}></td><td ${td}></td>`):''}<td ${tr}>${iAmt(i)}</td></tr>`).join('');
  const html=`<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#111;font-size:14px">${bannerOn()?`<img src="${BANNER}" width="600" style="display:block;width:100%;max-width:600px" alt="${esc(s.name)}">`:''}<div style="text-align:center;border-bottom:3px solid #3bb54a;padding-bottom:12px">${s.logo?`<img src="${s.logo}" width="64" height="64" alt="">`:''}<div style="font-size:32px;font-weight:800;color:#e8710a">Sydney Shine</div><div style="color:#1fa34a;font-weight:700;font-size:13px">Property Services PTY LTD.</div><div style="color:#3b5ea8;font-style:italic;font-size:12px">Quality Is Our Business!!!</div></div>
- ${msgHtml(s.greet.replace('{name}',(d.client||'').trim().split(' ')[0]||'there').replace('{doc}',(inv?'invoice ':'quote ')+d.num))}
+ ${msgHtml(s.greet.replace('{name}',gName(d)).replace('{doc}',(inv?'invoice ':'quote ')+d.num))}
  <div style="background:#003366;color:#fff;padding:8px 12px;font-weight:700;letter-spacing:1px">${inv?'TAX INVOICE':'QUOTATION'} ${esc(d.num)} <span style="float:right;font-weight:400">${dfmt(d.date)}</span></div>
  <p style="margin:8px 0">${esc([d.client,(d.co||'').toUpperCase(),d.site].filter(Boolean).join(', '))}${d.ref?'<br><b>For:</b> '+esc(d.ref):''}${d.wo?'<br><b>WO No:</b> '+esc(d.wo):''}</p>
- <table style="width:100%;border-collapse:collapse"><tr style="background:#eef2f7"><th style="padding:6px;text-align:left">Description</th><th style="padding:6px;text-align:right">Qty</th><th style="padding:6px;text-align:right">Price</th><th style="padding:6px;text-align:right">Amount</th></tr>${rows}</table>
- <p style="text-align:right;margin:8px 0">${d.gst?'GST: '+fmt(t.gst)+'<br>':''}<b style="font-size:18px;color:#003366">Total: ${fmt(t.total)}</b>${d.gst?'<br><span style="font-size:12px">Total price includes GST</span>':''}</p>
+ <table style="width:100%;border-collapse:collapse"><tr style="background:#eef2f7"><th style="padding:6px;text-align:left">Description</th>${qc?'<th style="padding:6px;text-align:right">Qty</th><th style="padding:6px;text-align:right">Price</th>':''}<th style="padding:6px;text-align:right">Amount</th></tr>${rows}</table>
+ <p style="text-align:right;margin:8px 0">${d.gst?'GST: '+t.gstT+'<br>':''}<b style="font-size:18px;color:#003366">Total: ${t.totalT}</b>${d.gst?'<br><span style="font-size:12px">Total price includes GST</span>':''}</p>
  ${inv&&s.bsb?`<div style="border:1px solid #ccc;padding:8px 12px;font-size:13px"><b>Payment details</b> (please include the invoice number)<br>Account name: <b style="color:#d00">${esc(s.bankName)}</b><br>BSB: <b style="color:#d00">${esc(s.bsb)}</b> &nbsp; Account no: <b style="color:#d00">${esc(s.acc)}</b><br>Due: ${dfmt(d.due)}</div>`:`<p><b>Valid until ${dfmt(d.valid||today(30))}</b></p>`}
  ${sigHtml(SIGIMG)}</div>`;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([em.body],{type:'text/plain'})})]);toast('Copied. Paste it into the Gmail message.')}catch(e){toast('Copy is not allowed here. Use Open in Gmail instead.')}}
@@ -360,16 +371,17 @@ function fu(){const now=Date.now(),D=864e5,qs=db.docs.filter(d=>d.type==='quote'
  const row=(d,m)=>`<div class="fur"><div onclick="openDoc('${d.id}')" style="cursor:pointer"><b>${d.num}</b> ${esc(d.client||'No name')} · ${fmt(tot(d).total)}<div class="mu">${m==='send'?'Not sent yet · created '+ageT(d.created):'Sent '+ageT(d.sentAt||d.created)+' · no reply yet'}</div></div><button class="btn p" onclick="${m==='send'?'sendNow':'nudge'}('${d.id}')">${m==='send'?'Send':'Follow up'}</button></div>`;
  return `<div class="card fu"><b>⏰ Quotes to chase (${dr.length+wt.length})</b>${dr.map(d=>row(d,'send')).join('')}${wt.map(d=>row(d,'nudge')).join('')}</div>`}
 function sendNow(id){cur=get(id);isNew=false;shareDoc().then(()=>{if(v.n==='list')render()})}
-async function nudge(id){const d=get(id);if(!d)return;const f=(d.client||'').trim().split(' ')[0]||'there',ph=(d.phone||'').replace(/[^\d+]/g,'');
+async function nudge(id){const d=get(id);if(!d)return;const f=gName(d),ph=(d.phone||'').replace(/[^\d+]/g,'');
  const m=`Hi ${f}, this is ${db.s.name}. Just checking in on quote ${d.num} for ${fmt(tot(d).total)}. Happy to answer any questions or make any changes. Thank you.`;
  d.sentAt=Date.now();save();
  if(!ph){toast('No mobile saved for this client. Message copied.');await copyText(m);if(v.n==='list')render();return}
  await openSms(ph,m);if(v.n==='list')setTimeout(render,400)}
-const lineRow=(it,i)=>`<div class="it"><textarea rows="2" style="min-height:56px" placeholder="What needs doing" oninput="cur.items[${i}].desc=this.value">${esc(it.desc)}</textarea><div class="g3"><label>Qty<input type="number" inputmode="decimal" value="${it.qty}" oninput="cur.items[${i}].qty=+this.value;ut()"></label><label>Price $<input type="number" inputmode="decimal" value="${it.price}" oninput="cur.items[${i}].price=+this.value;ut()"></label><button class="x" aria-label="Remove line" onclick="rm('items',${i})">✕</button></div></div>`;
+const lineRow=(it,i)=>`<div class="it"><textarea rows="2" style="min-height:56px" placeholder="What needs doing" oninput="cur.items[${i}].desc=this.value">${esc(it.desc)}</textarea>${lineFld(it,i)}</div>`;
 function quickNew(){cur=mk('quote');cur.items=[];isNew=true;v.n='quick';render()}
 function quick(){const d=cur;
  return `<h1>⚡ Quick quote</h1><div class="card">${db.cust.length?`<label>Saved customer</label><select onchange="pickC(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
  <label>Client name</label><input value="${esc(d.client)}" oninput="cur.client=this.value">
+ <label>Agent name</label><input value="${esc(d.agent||'')}" placeholder="Who you are sending it to" oninput="cur.agent=this.value">
  <label>Mobile</label><input type="tel" value="${esc(d.phone)}" oninput="cur.phone=this.value"><label>Email</label><input type="email" value="${esc(d.email)}" oninput="cur.email=this.value">
  <label>Address</label><input value="${esc(d.site)}" oninput="cur.site=this.value"></div>
  <h2>Work and prices</h2><div class="card">${db.svc?`<div class="chips">${db.svc.filter(x=>x.name).map(x=>`<button class="chip" onclick="addSvc('${x.id}')">${esc(x.name)} <b>${fmt(x.price)}</b></button>`).join('')||'<span class="mu">No saved services yet.</span>'}</div><button class="btn full" style="margin-bottom:8px" onclick="svBack='quick';go('svcs')">Add or edit saved services</button>`:`<button class="btn p full" style="margin-bottom:8px" onclick="openPick()">+ Add product</button>`}
@@ -436,8 +448,8 @@ function svcs(){return `<h1>Saved services</h1><p class="mu">Your price list. In
 function sheet(){const d=cur,its=d.items.filter(i=>i.desc||+i.price),ms=d.mats.filter(m=>m.name);
  return `<div class="noprint"><div class="grid" style="margin-bottom:10px"><button class="btn" onclick="v.n='view';render()">Back</button><button class="btn p" onclick="print()">🖨️ Print</button></div></div>
  <div class="doc"><h1 style="text-align:center;margin:0 0 10px">Work order sheet</h1>
- <div class="two"><div class="bx"><h3>Customer</h3>${kvt([['Name',d.client],['Company',(d.co||'').toUpperCase()],['Address',d.site],['Phone',d.phone]])}</div><div class="bx"><h3>Order</h3>${kvt([['Date',dfmt(d.date)],['WO No',d.wo],['Ref',d.num],['For',d.ref]])}</div></div>
- <div style="overflow-x:auto;margin-top:12px"><table class="st"><tr><th>#</th><th>Work</th><th>Qty</th><th>Price $</th></tr>${its.map((i,n)=>`<tr><td>${n+1}</td><td>${dcell(i.desc)}</td><td>${+i.qty}</td><td>${fmt(i.price)}</td></tr>`).join('')}</table></div>
+ <div class="two"><div class="bx"><h3>Customer</h3>${kvt([['Name',d.client],['Agent',d.agent],['Company',(d.co||'').toUpperCase()],['Address',d.site],['Phone',d.phone]])}</div><div class="bx"><h3>Order</h3>${kvt([['Date',dfmt(d.date)],['WO No',d.wo],['Ref',d.num],['For',d.ref]])}</div></div>
+ <div style="overflow-x:auto;margin-top:12px"><table class="st"><tr><th>#</th><th>Work</th><th>Qty</th><th>Price $</th></tr>${its.map((i,n)=>`<tr><td>${n+1}</td><td>${dcell(i.desc)}</td><td>${iM(i)==='q'?+i.qty:''}</td><td>${iM(i)==='q'?fmt(i.price):iAmt(i)}</td></tr>`).join('')}</table></div>
  ${ms.length?`<h2>Materials needed</h2><table class="st"><tr><th>Item</th><th>Qty</th><th>Got</th></tr>${ms.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.qty)}</td><td>☐</td></tr>`).join('')}</table>`:''}
  ${d.notes?`<h2>Notes</h2><div class="mu">${esc(d.notes).replace(/\n/g,'<br>')}</div>`:''}
  ${d.photos.length?`<h2>Photos</h2><div class="ph">${d.photos.map((p,i)=>`<div><img src="${p}" alt="Job photo ${i+1}"></div>`).join('')}</div>`:''}</div>`}
@@ -477,7 +489,7 @@ async function savePdf(){const b=$('#pdfs');if(b){b.disabled=true;b.textContent=
  catch(e){toast('Could not make the PDF. Check your internet once, then try again.')}
  if(b){b.disabled=false;b.textContent='📄 Save as PDF'}}
 function gmailOpen(){const u=gmailHref(),g=$('#gst');if(g)g.innerHTML='PDF saved. <a class="btn p full" style="margin-top:8px" target="_blank" rel="noopener" href="'+esc(u)+'">Open Gmail and attach the PDF</a>';try{window.open(u,'_blank')}catch(e){}}
-async function textPdf(){toast('Making PDF…');const d=cur,ph=(d.phone||'').replace(/[^\d+]/g,''),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),first=(d.client||'').trim().split(/\s+/)[0]||'there',text=(db.s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\nKind regards,\n'+[db.s.contact,db.s.name,db.s.phone].filter(Boolean).join('\n');
+async function textPdf(){toast('Making PDF…');const d=cur,ph=(d.phone||'').replace(/[^\d+]/g,''),ios=/iPhone|iPad|Mac/.test(navigator.userAgent),first=gName(d),text=(db.s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\nKind regards,\n'+[db.s.contact,db.s.name,db.s.phone].filter(Boolean).join('\n');
  try{const f=await makePdf();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:(d.type==='invoice'?'Invoice ':'Quote ')+d.num,text});markSent();toast('Choose Messages to text it with the PDF')}catch(e){if(!e||e.name!=='AbortError')throw e}return}
   toast('This device cannot attach the PDF to a text. Sending the text only. Use Email to attach the PDF.');markSent();location.href='sms:'+ph+(ios?'&':'?')+'body='+encodeURIComponent(docMsg(d))}
  catch(e){toast('Could not make the PDF. Check your internet once, then try again.')}}
@@ -488,7 +500,7 @@ async function sharePdf(noText){const b=$('#pdfb');if(b){b.disabled=true;b.textC
    if(dl){await dl.save({filename:f.name,data:f});toast('PDF saved. Attach it in your email.')}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('PDF saved. Attach it in your email.')}gmailOpen()}}
  catch(e){toast('Could not make the PDF. Check your internet once, then try again.')}
  if(b){b.disabled=false;b.textContent='📎 Send as PDF (attach in Gmail)'}}
-function gmailHref(){const d=cur,s=db.s,first=(d.client||'').trim().split(' ')[0]||'there',body=s.greet.replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt();return 'https://mail.google.com/mail/?view=cm&fs=1&authuser='+encodeURIComponent(s.email)+'&to='+encodeURIComponent(d.email||'')+'&su='+encodeURIComponent((d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name)+'&body='+encodeURIComponent(body)}
+function gmailHref(){const d=cur,s=db.s,first=gName(d),body=s.greet.replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt();return 'https://mail.google.com/mail/?view=cm&fs=1&authuser='+encodeURIComponent(s.email)+'&to='+encodeURIComponent(d.email||'')+'&su='+encodeURIComponent((d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name)+'&body='+encodeURIComponent(body)}
 function smallImg(u){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.6).split(',')[1])};im.onerror=()=>r('');im.src=u})}
 async function gmailDraft(mcp){
  const st=$('#gst'),say=h=>{if(st){st.innerHTML=h;st.scrollIntoView({block:'center'})}};
@@ -497,15 +509,15 @@ async function gmailDraft(mcp){
   const b64=async x=>{const u=new Uint8Array(await x.arrayBuffer());let bin='';for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(bin)};
   let content=await b64(f);
   if(content.length>700000){f=await makePdf(1,.6);content=await b64(f)}
-  if(content.length>700000){say('This PDF is too big to attach (many photos). Remove some photos and try again.');return}
+  if(content.length>700000){try{window._gw&&window._gw.close()}catch(e){}say('This PDF is too big to attach (many photos). Remove some photos and try again.');return}
   const att=[{filename:f.name,mimeType:'application/pdf',content}];let hasImg=false;
   const src=(typeof BANNER!=='undefined'&&bannerOn())?BANNER:'';
   if(/^data:image\/(jpeg|png);base64,/.test(src)){att.push({filename:'banner.jpg',mimeType:src.slice(5,src.indexOf(';')),inline:true,content:src.split(',')[1]});hasImg=true}
   let sigCid='';if(s.sigImgOn!==false&&/^data:image\/jpeg;base64,/.test(SIGIMG)){att.push({filename:'signature.jpg',mimeType:'image/jpeg',inline:true,content:SIGIMG.split(',')[1]});sigCid='cid:att'+(att.length-1)}
   let nPh=0,skipPh=0;if(!pdfPhotos){let used=att.reduce((a,x)=>a+x.content.length,0);
    for(let i=0;i<d.photos.length;i++){const sm=await smallImg(d.photos[i]);if(!sm||used+sm.length>850000){skipPh++;continue}used+=sm.length;nPh++;att.push({filename:(((d.ptag||[])[i]||'Photo').replace(/[^\w\- ]+/g,'').trim()||'Photo')+'-'+(i+1)+'.jpg',mimeType:'image/jpeg',content:sm})}}
-  const first=(d.client||'').trim().split(' ')[0]||'there',doc=(inv?'invoice ':'quote ')+d.num,t=tot(d);
-  const greet=s.greet.replace('{name}',first).replace('{doc}',doc).replace(/\bbelow\b/i,'attached'),sum=(inv?'Tax invoice ':'Quotation ')+d.num+' · Total '+fmt(t.total)+(inv?' · Due '+dfmt(d.due):' · Valid until '+dfmt(d.valid||today(30)));
+  const first=gName(d),doc=(inv?'invoice ':'quote ')+d.num,t=tot(d);
+  const greet=s.greet.replace('{name}',first).replace('{doc}',doc).replace(/\bbelow\b/i,'attached'),sum=(inv?'Tax invoice ':'Quotation ')+d.num+' · Total '+t.totalT+(inv?' · Due '+dfmt(d.due):' · Valid until '+dfmt(d.valid||today(30)));
   const bank=inv&&s.bsb?'Account name: '+s.bankName+'\nBSB: '+s.bsb+'  Account no: '+s.acc+'\nPlease include the invoice number when paying.':'';
   const H=x=>esc(x).replace(/\n/g,'<br>');
   const html='<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#111;font-size:14px">'+(hasImg?'<img src="cid:att1" width="600" style="display:block;width:100%;max-width:600px" alt="">':'')+msgHtml(greet)+'<p style="margin:0 0 12px">The '+(inv?'invoice':'quote')+' is attached as a PDF.</p>'+(nPh?'<p style="margin:0 0 12px">'+nPh+' photo'+(nPh>1?'s are':' is')+' attached separately.</p>':'')+'<p style="background:#eef2f7;padding:8px 12px;margin:0 0 12px"><b>'+esc(sum)+'</b></p>'+(bank?'<div style="font-size:13px;margin:0 0 12px">'+msgHtml(bank)+'</div>':'')+sigHtml(sigCid)+'</div>';
@@ -519,12 +531,13 @@ async function gmailDraft(mcp){
     catch(x){if(x&&(x.code==='bad_request'||x.code==='capability_disabled'||x.code==='transform_error'))vidNote='Gmail would not take the video ('+esc(String((x.message||x.code)).slice(0,200))+'). Add it with the paperclip in Gmail.';else throw x}}}
   if(!r){say('Creating your Gmail draft…');r=await mcp.callTool('Gmail','create_draft',mk(att))}
   let url='';try{const p=r&&r.payload;const u=p&&(p.viewUrl||(p.draft&&p.draft.viewUrl));if(typeof u==='string'&&u.indexOf('https://')===0)url=u}catch(e){}
-  say('<div style="margin:6px 0">✅ Email ready with the PDF attached.</div><a class="btn p full" href="'+esc(url||('https://mail.google.com/mail/?authuser='+encodeURIComponent(s.email||'')+'#drafts'))+'" target="_blank" rel="noopener">📧 Open in Gmail</a><div style="margin-top:6px">'+(nPh?nPh+' photo'+(nPh>1?'s':'')+' attached separately. ':'')+(skipPh?skipPh+' photo'+(skipPh>1?'s':'')+' did not fit, so add '+(skipPh>1?'them':'it')+' with the paperclip in Gmail. ':'')+''+(vidNote==='ok'?'Video attached.':vidNote||'To add a video, tap the paperclip in Gmail.')+'</div>'+(d.email?'':'<div style="margin-top:6px">Add the client’s email address in Gmail.</div>'))
- }catch(e){const c=e&&e.code;
+  const gu=url||('https://mail.google.com/mail/?authuser='+encodeURIComponent(s.email||'')+'#drafts');let opened=false;try{if(window._gw&&!window._gw.closed){window._gw.location.href=gu;opened=true}}catch(e){}
+  say('<div style="margin:6px 0">✅ Email ready with the PDF attached.'+(opened?' Gmail is open in another tab.':'')+'</div><a class="btn p full" href="'+esc(url||('https://mail.google.com/mail/?authuser='+encodeURIComponent(s.email||'')+'#drafts'))+'" target="_blank" rel="noopener">📧 Open in Gmail</a><div style="margin-top:6px">'+(nPh?nPh+' photo'+(nPh>1?'s':'')+' attached separately. ':'')+(skipPh?skipPh+' photo'+(skipPh>1?'s':'')+' did not fit, so add '+(skipPh>1?'them':'it')+' with the paperclip in Gmail. ':'')+''+(vidNote==='ok'?'Video attached.':vidNote||'To add a video, tap the paperclip in Gmail.')+'</div>'+(d.email?'':'<div style="margin-top:6px">Add the client’s email address in Gmail.</div>'))
+ }catch(e){const c=e&&e.code;try{window._gw&&window._gw.close()}catch(x){}
   say(c==='not_in_manifest'||c==='approval_required'||c==='consent_required'?'Gmail access was not allowed. Tap the button again and choose Allow.':c==='server_not_connected'||c==='needs_reauth'||c==='selection_required'?'Connect (or reconnect) Gmail in claude.ai under Settings, then Connectors, and try again.':'Gmail did not accept the request. Error: '+esc(String(c||'unknown'))+(e&&e.message?' – '+esc(String(e.message).slice(0,200)):'')+'. If a draft appears in Gmail Drafts, do not make another.')}}
 async function emailPdf(){let m=null;try{m=window.claude?await claude.use('mcp'):null}catch(e){}
  if(m)return gmailDraft(m);return emailShare()}
-function emailShare(){const d=cur,s=db.s,first=(d.client||'').trim().split(/\s+/)[0]||'there',msg=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sigTxt();em={to:d.email||'',su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:''};
+function emailShare(){const d=cur,s=db.s,first=gName(d),msg=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sigTxt();em={to:d.email||'',su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:''};
  let ok=false;const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg).then(()=>{ok=true},()=>{}):Promise.resolve();
  const o=overlay('<p><b>Your email message is copied</b></p><p class="mu" id="esn">Next, choose Gmail. When it opens with the PDF attached, tap the message area and tap Paste. This keeps your lines and signature neat.</p><button class="btn p full" id="esc1">Continue</button><button class="btn full" id="esc2" style="margin-top:8px">Cancel</button>');
  cp.then(()=>{if(!ok){const n=o.querySelector('#esn');if(n)n.textContent='Could not copy the message here. The message will be added to the email for you instead.';const t=o.querySelector('b');if(t)t.textContent='Ready to email'}});
@@ -685,7 +698,7 @@ function sched(){
  ${body||`<p class="mu">No jobs scheduled for ${sv==='today'?'today':sv==='tomorrow'?'tomorrow':'this '+sv}. Tap “New job” to add one.</p>`}
  ${inr.length?`<button class="btn p full" style="margin-top:12px" onclick="textClients()">💬 ${sv==='tomorrow'?'Text all clients for tomorrow':'Text each client their schedule'}${(()=>{const n=inr.filter(j=>j.status!=='Done'&&j.status!=='Cancelled'&&!txd(j)).length;return sv==='tomorrow'&&n?' ('+n+' left)':''})()}</button><button class="btn full" style="margin-top:8px" onclick="textSched()">📋 Text the full schedule</button>`:''}`}
 function jedit(){const j=jc;
- return `<h1>${jnew?'New':'Edit'} job</h1>${jnew?'':j.status==='Cancelled'?`<button class="btn full" style="margin-bottom:10px" onclick="resched('${j.id}')">📅 Reschedule this job</button>`:`<div class="grid" style="margin-bottom:8px"><button class="btn p" onclick="textOne('${j.id}')">💬 Text appointment</button><button class="btn p" onclick="emailOne('${j.id}')">📧 Email appointment</button></div><button class="btn full" style="margin-bottom:8px" onclick="jobInvJ()">🧾 ${jobInvDoc(j)?'View invoice':'Make invoice for this job'}</button><button class="btn full" style="margin-bottom:8px" onclick="printJob('${j.id}')">🖨 Print job</button><button class="btn full" style="margin-bottom:10px;color:#fff;background:var(--bad);border-color:var(--bad)" onclick="cancelBox('${j.id}')">✖ Cancel job</button>`}<div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickJ(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
+ return `<h1>${jnew?'New':'Edit'} job</h1>${jnew?'':j.status==='Cancelled'?`<button class="btn full" style="margin-bottom:10px" onclick="resched('${j.id}')">📅 Reschedule this job</button>`:`<div class="grid" style="margin-bottom:8px"><button class="btn p" onclick="textOne('${j.id}')">💬 Text appointment</button><button class="btn p" onclick="emailOne('${j.id}')">📧 Email appointment</button></div><button class="btn full" style="margin-bottom:8px" onclick="jobInvJ()">🧾 ${jobInvDoc(j)?'View invoice':'Make invoice for this job'}</button><button class="btn full" style="margin-bottom:8px" onclick="printJob('${j.id}')">🖨 Print job</button><button class="btn full" style="margin-bottom:8px" onclick="repOpen('${j.id}')">📋 Completion report (PDF)</button><button class="btn full" style="margin-bottom:10px;color:#fff;background:var(--bad);border-color:var(--bad)" onclick="cancelBox('${j.id}')">✖ Cancel job</button>`}<div class="card">${db.cust.length?`<label>Pick a saved customer</label><select onchange="pickJ(this.value)"><option value="">Choose…</option>${db.cust.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
  <label>Job</label><input value="${esc(j.title)}" placeholder="e.g. Repaint unit 4 hallway" oninput="jc.title=this.value">
  <label>Client</label><input value="${esc(j.client)}" oninput="jc.client=this.value"><label>Client mobile (for texts)</label><input type="tel" value="${esc(j.phone||jphone(j))}" oninput="jc.phone=this.value"><label>Client email (for email bookings)</label><input type="email" value="${esc(j.email||jemail(j))}" oninput="jc.email=this.value"><label>Working for (company or agency, shown to the client)</label><select id="jfor" onchange="forSel(this)"><option value="">None</option>${(FOL=forOpts()).concat(j.for&&!FOL.includes(j.for)?[j.for]:[]).map(x=>`<option value="${esc(x)}" ${x===j.for?'selected':''}>${esc(x)}</option>`).join('')}<option value="__new">➕ Add a new company…</option></select><p class="sm" id="forn" style="margin:6px 0 0">${j.for?'Clients are told: "this is '+esc(firstN(db.s.contact)||db.s.name)+' from '+esc(db.s.name)+esc(coTxt(j))+'".':''}</p>
  <label>Address</label><input value="${esc(j.site)}" oninput="jc.site=this.value">
@@ -695,7 +708,7 @@ function jedit(){const j=jc;
  <label>Takes about</label><div class="chips" id="dch">${durChips(j)}</div><p class="sm" id="dnote" style="margin:-4px 0 0"></p><p class="sm" id="arr" style="margin:6px 0 0">${j.from?'Client is told: "Will be there '+winTxt(j)+'".':''}</p>
  <label>Status</label><select onchange="jc.status=this.value">${['Scheduled','In progress','Done','Cancelled'].map(x=>`<option ${x===j.status?'selected':''}>${x}</option>`).join('')}</select>
  <label>Linked quote or invoice</label><input value="${esc(j.doc)}" placeholder="e.g. INV-0007" oninput="jc.doc=this.value">
- <label>Notes</label><textarea oninput="jc.notes=this.value">${esc(j.notes)}</textarea></div>${jnew?'':phBlock(j)}${jnew?'':jcBlock()}
+ <label>Notes</label><textarea oninput="jc.notes=this.value">${esc(j.notes)}</textarea>${againSel(j)}</div>${jnew?'':phBlock(j)}${jnew?'':jcBlock()}
  <div class="grid"><button class="btn" onclick="go('sched')">Back</button><button class="btn p" onclick="saveJ()">Save</button></div>${jnew?'':`<button class="btn d full" style="margin-top:10px" onclick="delJ()">Delete job</button>`}`}
 function newJob(on){bm=null;jc={id:Date.now().toString(36),title:'',client:'',site:'',date:on||today(),end:on||today(),from:'08:00',to:'10:00',status:'Scheduled',doc:'',notes:''};jnew=true;v.n='jedit';render()}
 function editJ(id){bm=null;jc=Object.assign({},db.jobs.find(j=>j.id===id));jnew=false;v.n='jedit';render()}
@@ -1007,15 +1020,15 @@ sched=function(){
   const fin=!js.some(j=>j.status!=='Done'&&j.status!=='Cancelled');
   if(d<t&&fin){body+=`<button class="cpb" onclick="cpo['${d}']=!cpo['${d}'];render()"><span>✅ ${dsh(d)} · ${js.length} finished</span><span>${cpo[d]?'▲':'▼'}</span></button>`+(cpo[d]?js.map(j=>jcard(j,d)).join(''):'');return}
   const one=sv==='today'||sv==='tomorrow',wk=sv==='week';
-  body+=`<h2 class="dhd${d<t?' past':''}${d===t?' tdy':''}"${wk&&d>=t?` onclick="selR=selR==='${d}'?'':'${d}';render()" style="cursor:pointer"`:''}><span class="dn">${d===t?'Today · ':''}${dsh(d)}</span><span>${js.length} job${js.length===1?'':'s'}${wk&&d>=t?(selR===d?' ▴':' ▾'):''}</span></h2>`+(d>=t&&(one||selR===d)?dayRoute(d,js):'')+jlist(js,d,hid)});
+  body+=`<h2 ${sv==='today'&&d===t?'id="hjobs" ':''}class="dhd${d<t?' past':''}${d===t?' tdy':''}"${wk&&d>=t?` onclick="selR=selR==='${d}'?'':'${d}';render()" style="cursor:pointer"`:''}><span class="dn">${d===t?'Today · ':''}${dsh(d)}</span><span>${js.length} job${js.length===1?'':'s'}${wk&&d>=t?(selR===d?' ▴':' ▾'):''}</span></h2>`+(d>=t&&(one||selR===d)?dayRoute(d,js):'')+jlist(js,d,hid)});
  const inr=db.jobs.filter(j=>j.date<=iso(b)&&(j.end||j.date)>=iso(a)),od=sv==='today'?db.jobs.filter(j=>j.status!=='Done'&&j.status!=='Cancelled'&&(j.end||j.date)<t):[];
  const tm1=today(1),lab=sv==='today'?dsh(t):sv==='tomorrow'?'Tomorrow · '+dsh(tm1):sv==='week'?dsh(iso(a))+' to '+dsh(iso(b)):a.toLocaleDateString('en-AU',{month:'long',year:'numeric'}),nv=sv==='week'||sv==='month';
- return `<h1>Job schedule</h1><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[['today','Today'],['tomorrow','Tomorrow'],['week','Week'],['month','Month']].map(x=>`<button class="btn${sv===x[0]?' p':''}" onclick="sv='${x[0]}';so=0;selR='';render()">${x[1]}</button>`).join('')}</div>
- <div class="row2">${nv?`<button class="btn" aria-label="Previous" onclick="so--;selR='';render()">‹</button>`:''}<b>${lab}</b>${nv?`<button class="btn" aria-label="Next" onclick="so++;selR='';render()">›</button>`:''}</div>
+ return `${sv==='today'?homeTop():'<h1>Job schedule</h1>'}<div class="seg" style="grid-template-columns:repeat(4,1fr)">${[['today','Today'],['tomorrow','Tomorrow'],['week','Week'],['month','Month']].map(x=>`<button class="btn${sv===x[0]?' p':''}" onclick="sv='${x[0]}';so=0;selR='';render()">${x[1]}</button>`).join('')}</div>
+ <div class="row2"${sv==='today'?' style="display:none"':''}>${nv?`<button class="btn" aria-label="Previous" onclick="so--;selR='';render()">‹</button>`:''}<b>${lab}</b>${nv?`<button class="btn" aria-label="Next" onclick="so++;selR='';render()">›</button>`:''}</div>
  <p class="mu">${inr.length} job${inr.length===1?'':'s'}${(()=>{const m=days.reduce((s,d)=>s+dayLoad(d).m,0);return m?' · '+hrsW(m)+' booked':''})()} · ${inr.filter(j=>j.status==='Done').length} done</p>${sv==='week'?weekStrip(a):''}${sv==='month'?cal(a,b):''}
  ${od.length?`<h2 style="color:var(--bad)">Overdue</h2>`+od.map(j=>jcard(j,j.end||j.date)).join(''):''}
  ${sv==='week'&&selR?`<button class="cpb" onclick="selR='';render()"><span>← Show the whole week</span><span></span></button>`:''}${body||`<p class="mu">No jobs scheduled for ${sv==='today'?'today':sv==='tomorrow'?'tomorrow':(sv==='week'&&selR)?dsh(selR):'this '+sv}. Tap the + button to add one.</p>`}
- ${sv==='week'&&selR?`<button class="btn p full" style="margin:8px 0 4px" onclick="newJob('${selR}')">+ Add a job on ${dsh(selR)}</button>`:''}${inr.length?`<button class="btn p full" style="margin-top:12px" onclick="textClients()">💬 ${sv==='tomorrow'?'Text all clients for tomorrow':'Text each client their schedule'}${(()=>{const n=inr.filter(j=>j.status!=='Done'&&j.status!=='Cancelled'&&!txd(j)).length;return sv==='tomorrow'&&n?' ('+n+' left)':''})()}</button><button class="btn full" style="margin-top:8px" onclick="textSched()">📋 Text the full schedule</button>`:''}`};
+${sv==='today'?needBlock():''} ${sv==='week'&&selR?`<button class="btn p full" style="margin:8px 0 4px" onclick="newJob('${selR}')">+ Add a job on ${dsh(selR)}</button>`:''}${inr.length?`<button class="btn p full" style="margin-top:12px" onclick="textClients()">💬 ${sv==='tomorrow'?'Text all clients for tomorrow':'Text each client their schedule'}${(()=>{const n=inr.filter(j=>j.status!=='Done'&&j.status!=='Cancelled'&&!txd(j)).length;return sv==='tomorrow'&&n?' ('+n+' left)':''})()}</button><button class="btn full" style="margin-top:8px" onclick="textSched()">📋 Text the full schedule</button>`:''}`};
 jlist=function(js,d,skip){const op=js.filter(j=>j.status!=='Done'&&j.id!==skip),dn=js.filter(j=>j.status==='Done');let h='';
  if(op.length)h+=`<div class="card" style="padding:0;overflow:hidden">`+op.map((j,i)=>{const x=!!sxp[j.id],cx=j.status==='Cancelled';return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div onclick="sxp['${j.id}']=!sxp['${j.id}'];render()" style="display:flex;gap:10px;align-items:center;padding:14px;cursor:pointer${cx?';opacity:.6':''}"><b style="min-width:68px;font-size:18px;color:var(--ac)">${j.from?tf(j.from):'All day'}</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;${cx?'text-decoration:line-through':''}">${esc(j.title)}</span><span class="mu" style="font-size:12px;max-width:28%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(suburb(j))}</span><span class="mu">${x?'▲':'▼'}</span></div>${x?`<div style="padding:0 6px 6px">${jcard(j,d)}</div>`:''}</div>`}).join('')+`</div>`;
  if(dn.length){const o=!!cpo[d];h+=`<button class="cpb" onclick="cpo['${d}']=!cpo['${d}'];render()"><span>✅ Completed · ${dn.length}</span><span>${o?'▲':'▼'}</span></button>`+(o?dn.map(j=>jcard(j,d)).join(''):'')}
@@ -1065,7 +1078,7 @@ function repeatJob(id){const j=db.jobs.find(x=>x.id===id);if(!j)return;const P=[
  o.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{o.querySelector('#rpd').value=c.dataset.d;o.querySelectorAll('.chip').forEach(z=>z.classList.toggle('on',z===c))});
  o.querySelector('#rpx').onclick=()=>o.remove();o.querySelector('#rpg').onclick=()=>{const d=o.querySelector('#rpd').value||today(7);o.remove();newJob(d);Object.assign(jc,{title:j.title,client:j.client,phone:jphone(j),email:jemail(j),site:j.site,for:j.for||'',from:j.from,to:j.to,notes:j.notes||''});render();toast('Check the date, then Save')}}
 /* overdue reminders */
-function remMsg(d){const first=(d.client||'').trim().split(/\s+/)[0]||'there',s=db.s;return 'Hi '+first+',\n\nA friendly reminder that invoice '+d.num+' for '+fmt(tot(d).total)+' was due on '+dfmt(d.due)+'. If you have already paid, thank you, and please ignore this message. If not, could you let me know when to expect payment, or call me if you have any questions.\n\nKind regards,\n'+[s.contact,s.name,s.phone].filter(Boolean).join('\n')}
+function remMsg(d){const first=gName(d),s=db.s;return 'Hi '+first+',\n\nA friendly reminder that invoice '+d.num+' for '+fmt(tot(d).total)+' was due on '+dfmt(d.due)+'. If you have already paid, thank you, and please ignore this message. If not, could you let me know when to expect payment, or call me if you have any questions.\n\nKind regards,\n'+[s.contact,s.name,s.phone].filter(Boolean).join('\n')}
 function dPhone(d){return d.phone||(db.cust.find(c=>c.name.trim().toLowerCase()===(d.client||'').trim().toLowerCase())||{}).phone||''}
 function remindInv(id){const d=get(id);if(!d)return;const ph=dPhone(d).replace(/[^\d+]/g,'');if(!ph){toast('Add the client mobile first (tap the invoice, then Edit)');return}d.remAt=today();d.remN=(d.remN||0)+1;save();openSms(ph,remMsg(d))}
 const remTag=d=>d.type==='invoice'&&d.remAt&&d.status!=='Paid'?`<span class="tag">💬 Reminded ${esc(dsh(d.remAt))}${d.remN>1?' ('+d.remN+'×)':''}</span>`:'';
@@ -1076,7 +1089,7 @@ function needAddr(n,next){if((n.site||'').trim()){next();return}window._ao=n;con
 /* Gmail: save PDF, then open Gmail compose with address, subject and message filled in */
 {const _ep=emailPdf;emailPdf=async function(){let m=null;try{m=window.claude?await claude.use('mcp'):null}catch(e){}if(m)return _ep();return emailGo()}}
 async function emailGo(){const d=cur,s=db.s;if(!okEm(d.email)){toast('Add the client email first (tap Edit)');return}
- const first=(d.client||'').trim().split(/\s+/)[0]||'there',su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sigTxt();
+ const first=gName(d),su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sigTxt();
  const can=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}));
  const o=overlay('<p><b>Email '+esc(d.num)+' to '+esc(d.client||d.email)+'</b></p><p class="mu" id="egs" style="margin:-6px 0 10px">Getting the PDF ready…</p><button class="btn p full" id="eg1" disabled>📄 1. Save the PDF</button><button class="btn full" id="eg2" style="margin-top:8px">✉️ 2. Open Gmail</button><p class="mu" style="margin:8px 0 0">Gmail opens with the address, subject and message filled in. Tap the paperclip, then choose the PDF you saved.</p>'+(can?'<button class="btn full" id="eg4" style="margin-top:8px">📤 Or share the PDF straight into the Gmail app</button>':'')+'<button class="btn full" id="eg3" style="margin-top:8px">Close</button>');
  let f=null;o.querySelector('#eg3').onclick=()=>o.remove();
@@ -1124,11 +1137,292 @@ jcard=function(j,d){
  const B=(c,t,f)=>`<button class="sb ${c}" onclick="event.stopPropagation();${f}">${t}</button>`,L=(c,t,f)=>`<button class="sl ${c}" onclick="event.stopPropagation();${f}">${t}</button>`,id=j.id;
  let act='';
  if(cx)act=`<div class="sbr one">${B('ok','📅 Reschedule',`resched('${id}')`)}</div>`;
- else if(dn)act=`<div class="sbr two">${B('ok','🧾 '+(jobInvDoc(j)?'View invoice':'Invoice'),`jobInv('${id}')`)}${B('','🖨 Print',`printJob('${id}')`)}</div>${revRow(j)}`;
+ else if(dn)act=`<div class="sbr three">${B('ok','🧾 '+(jobInvDoc(j)?'View invoice':'Invoice'),`jobInv('${id}')`)}${B('','🖨 Print',`printJob('${id}')`)}${B('','📋 Report',`repOpen('${id}')`)}</div>${revRow(j)}`;
  else act=(d<=today()?`<div class="sbr three">${B('otw','🚗 On my way',`otw('${id}')`)}${B('late','⏱ Running late',`lateBox('${id}')`)}${B('dn','✓ Done',`tickJ('${id}',true)`)}</div>`:'')+`<div class="slr">${L('','💬 Text',`textOne('${id}')`)}${L('','📧 Email',`emailOne('${id}')`)}${L('','🖨 Print',`printJob('${id}')`)}${L('x','✖ Cancel',`cancelBox('${id}')`)}</div>`;
  return `<div class="card job${dn?' dn':''}${cx?' cx':''}" onclick="editJ('${id}')"><div class="tm">${time}</div><div class="jb"><b>${esc(j.title)}</b><div class="mu">${esc([j.client,j.site].filter(Boolean).join(' · '))}</div>${meta?`<div class="mu">${esc(meta)}</div>`:''}${!dn&&!cx&&j.from?`<div class="mu">🕒 Will be there ${winTxt(j)}</div>`:''}${doneInfo(j)}${prTag(j)}<span class="tag ${od||cx?'Unpaid':dn?'Paid':j.status==='In progress'?'Sent':''}">${od?'Overdue':j.status}</span>${dn||cx?'':!jphone(j)?'<span class="tag Unpaid">No mobile saved</span>':txd(j)?'<span class="tag Paid">✓ Client texted</span>':'<span class="tag">Client not texted yet</span>'}</div><label class="ck" onclick="event.stopPropagation()"><input type="checkbox" ${dn?'checked':''} onchange="tickJ('${id}',this.checked)" aria-label="Mark done"></label>${!dn&&!cx&&(j.site||'').trim()?dirRow(j):''}${act}</div>`};
 weekStrip=function(a){let h='<div class="card"><div class="wk">';const nm=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let free=[],full=[];for(let i=0;i<7;i++){const x=new Date(a);x.setDate(x.getDate()+i);const d=iso(x),l=dayLoad(d),c=lvl(l);if(!l.n&&d>=today())free.push(nm[i]);if(c==='h')full.push(nm[i]);h+=`<div class="${d===today()?'tdy':''}" role="button" tabindex="0" style="cursor:pointer;${d===selR?'outline:2px solid var(--ac);outline-offset:2px;border-radius:10px':''}" onclick="selR=selR==='${d}'?'':'${d}';render()" onkeydown="if(event.key==='Enter')this.click()"><div class="bar ${c}"><span style="height:${Math.min(100,Math.round(l.m/480*100))||(l.n?8:0)}%"></span></div>${nm[i]}<b>${l.n?(fmH(l.m)||l.n+' job'+(l.n>1?'s':'')):'–'}</b></div>`}
  return h+'</div><p class="mu" style="margin:8px 0 0">'+(free.length?'Free: '+free.join(', ')+'. ':'No free days left. ')+(full.length?'Nearly full: '+full.join(', ')+'. ':'')+'Tap a day to see its jobs.</p></div>'};
+
+/* ===== v130: home screen, quote follow-ups, Gmail opens itself ===== */
+const daysSince=x=>x?Math.round((new Date(today()+'T00:00')-new Date((typeof x==='number'?new Date(x).toISOString().slice(0,10):x)+'T00:00'))/864e5):0;
+function needItems(){const L=[];
+ db.docs.filter(d=>d.type==='invoice'&&d.status!=='Paid'&&ivOver(d)).sort((a,b)=>(a.due||'').localeCompare(b.due||'')).forEach(d=>{const n=Math.max(1,daysSince(d.due));L.push({t:d.num+' · '+(d.client||'Client'),s:fmt(tot(d).total)+' · '+n+' day'+(n>1?'s':'')+' overdue'+(d.remAt?' · reminded '+dsh(d.remAt):''),b:'💬 Remind',f:"remindInv('"+d.id+"')",c:'bad'})});
+ db.docs.filter(d=>d.type==='quote'&&d.status==='Sent').forEach(d=>{const last=d.qfuAt||d.sentAt||d.date,n=daysSince(last);if(n>=4)L.push({t:d.num+' · '+(d.client||'Client'),s:'Quote sent '+daysSince(d.sentAt||d.date)+' days ago, no reply'+(d.qfuAt?' · followed up '+dsh(d.qfuAt):''),b:'💬 Follow up',f:"qfu('"+d.id+"')",c:''})});
+ db.jobs.filter(j=>j.status==='Done'&&!jobInvDoc(j)&&daysSince(j.end||j.date)<=30).forEach(j=>L.push({t:'Done: '+(j.title||'Job'),s:(j.client||'')+(j.client?' · ':'')+'No invoice yet',b:'🧾 Invoice',f:"jobInv('"+j.id+"')",c:''}));
+ db.jobs.filter(j=>j.status==='Done'&&!j.revAt&&jphone(j)&&daysSince(j.end||j.date)<=14).forEach(j=>L.push({t:'Done: '+(j.title||'Job'),s:(j.client||'')+(j.client?' · ':'')+'Review not asked yet',b:'⭐ Ask',f:"askReview('j','"+j.id+"')",c:'ok'}));
+ return L}
+function qfu(id){const d=get(id);if(!d)return;const ph=dPhone(d).replace(/[^\d+]/g,'');if(!ph){toast('Add the client mobile first (tap the quote, then Edit)');return}const first=gName(d),s=db.s;
+ d.qfuAt=today();save();render();openSms(ph,'Hi '+first+',\n\nJust following up on quote '+d.num+' for '+fmt(tot(d).total)+'. Please let me know if you have any questions or would like to go ahead and I can book you in.\n\nKind regards,\n'+[s.contact,s.name,s.phone].filter(Boolean).join('\n'))}
+function homeTop(){const t=today(),h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',nm=(db.s.contact||'').trim().split(/\s+/)[0]||'';
+ const n=db.jobs.filter(j=>jon(j,t)&&j.status!=='Cancelled').length,owed=db.docs.filter(d=>d.type==='invoice'&&d.status!=='Paid').reduce((a,d)=>a+tot(d).total,0),att=needItems().length;
+ const sc=id=>"var e=document.getElementById('"+id+"');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})";
+ return `<h1 style="margin-bottom:0">${g}${nm?', '+esc(nm):''}</h1><p class="mu" style="margin:2px 0 0">${new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}</p><div class="ht"><button onclick="${sc('hjobs')}"><b>${n}</b><span>job${n===1?'':'s'} today</span></button><button class="${owed>0?'w':''}" onclick="ivf='unpaid';go('list','invoice')"><b>${fmt(owed)}</b><span>owed to you</span></button><button class="${att?'w':''}" onclick="${sc('hneed')}"><b>${att}</b><span>need attention</span></button></div>`}
+function needBlock(){const L=needItems(),M=8;return `<h2 id="hneed">Needs attention</h2>`+(L.length?`<div class="card" style="padding:0;overflow:hidden">${L.slice(0,M).map(x=>`<div class="nr"><span class="n">${esc(x.t)}<div class="s">${esc(x.s)}</div></span><button class="mini ${x.c}" onclick="${x.f}">${x.b}</button></div>`).join('')}</div>`+(L.length>M?`<p class="mu" style="margin:6px 0 0">+ ${L.length-M} more. Open Money to see them all.</p>`:''):'<p class="mu">✅ All caught up. Nothing needs your attention.</p>')}
+jlist=function(js,d,skip){const op=js.filter(j=>j.status!=='Done'&&j.id!==skip),dn=js.filter(j=>j.status==='Done');let h='';
+ if(op.length)h+=`<div class="card" style="padding:0;overflow:hidden">`+op.map((j,i)=>{const x=!!sxp[j.id],cx=j.status==='Cancelled';return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div onclick="sxp['${j.id}']=!sxp['${j.id}'];render()" style="display:flex;gap:10px;align-items:center;padding:14px;cursor:pointer${cx?';opacity:.6':''}"><b style="min-width:68px;font-size:18px;color:var(--ac)">${j.from?tf(j.from):'All day'}</b><span style="flex:1;min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;${cx?'text-decoration:line-through':''}">${esc(j.title)}</span><span class="mu" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">${esc([j.client,suburb(j)].filter(Boolean).join(' · '))}</span></span>${!cx&&(j.site||'').trim()?`<a class="mini" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Directions" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${dirU(j)}">📍</a>`:''}<span class="mu">${x?'▲':'▼'}</span></div>${x?`<div style="padding:0 6px 6px">${jcard(j,d)}</div>`:''}</div>`}).join('')+`</div>`;
+ if(dn.length){const o=!!cpo[d];h+=`<button class="cpb" onclick="cpo['${d}']=!cpo['${d}'];render()"><span>✅ Completed · ${dn.length}</span><span>${o?'▲':'▼'}</span></button>`+(o?dn.map(j=>jcard(j,d)).join(''):'')}
+ return h};
+/* Email: open Gmail by itself once the draft with the PDF is ready */
+{const _e2=emailPdf;emailPdf=async function(){let m=null;try{m=window.claude?await claude.use('mcp'):null}catch(e){}window._gw=null;if(m){try{window._gw=window.open('about:blank','_blank');if(window._gw)window._gw.document.write('<title>Gmail</title><p style="font:16px -apple-system,Arial;padding:24px">Preparing your email with the PDF attached…</p>')}catch(e){window._gw=null}}return _e2()}}
+/* ===== v131 ===== */
+function lineFld(it,i){const m=iM(it),n=(f,l,v)=>`<label>${l}<input type="number" inputmode="decimal" value="${v==null||v===''?'':v}" oninput="cur.items[${i}].${f}=+this.value;ut()"></label>`;
+ return `<select aria-label="How to price this line" style="margin:6px 0 0;min-height:38px;font-size:14px;padding:6px 10px;color:var(--mu)" onchange="cur.items[${i}].pm=this.value;render()"><option value="p" ${m==='p'?'selected':''}>Fixed price</option><option value="q" ${m==='q'?'selected':''}>Quantity × price</option><option value="r" ${m==='r'?'selected':''}>Price range (from – to)</option></select><div class="g3">${m==='q'?n('qty','Qty',it.qty)+n('price','Price $',it.price):m==='p'?n('price','Price $',it.price)+'<span></span>':n('price','From $',it.price)+n('price2','To $',it.price2)}<button class="x" aria-label="Remove line" onclick="rm('items',${i})">✕</button></div>`}
+function itTable(d){const its=d.items.filter(i=>i.desc||i.price),q=its.some(i=>iM(i)==='q');
+ return `<table><tr><th>Description</th>${q?'<th class="n">Qty</th><th class="n">Price</th>':''}<th class="n">Amount</th></tr>`+its.map(i=>`<tr><td>${esc(i.desc)}</td>${q?(iM(i)==='q'?`<td class="n">${+i.qty}</td><td class="n">${fmt(i.price)}</td>`:'<td class="n"></td><td class="n"></td>'):''}<td class="n" style="white-space:nowrap">${iAmt(i)}</td></tr>`).join('')+'</table>'}
+function iTxt(i){return iM(i)==='q'?`${+i.qty} x ${fmt(i.price)} = ${iAmt(i)}`:iAmt(i)}
+const cm=d=>d.hideMats?[]:(d.mats||[]).filter(m=>m.name&&!m.hc);
+emailPdf=function(){const d=cur,s=db.s;if(!d)return;if(!okEm(d.email)){toast('Add the client email first (tap Edit)');return}
+ const su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,first=gName(d),
+ body=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt();
+ markSent();
+ if(window.self!==window.top){const q=encodeURIComponent,u='https://mail.google.com/mail/?view=cm&fs=1&authuser='+q(s.email||'')+'&to='+q(d.email)+'&su='+q(su)+'&body='+q(body);let w=null;try{w=window.open(u,'_blank')}catch(e){}if(w)return}
+ openMail(d.email,su,body)};
+/* drag to reorder */
+db.ord=db.ord||{};
+function ordSort(arr,key,idf){const o=db.ord[key]||[],ix=x=>{const k=o.indexOf(idf(x));return k<0?-1:k};return arr.map((x,n)=>[x,n]).sort((a,b)=>{const p=ix(a[0]),q=ix(b[0]);return p<0&&q<0?a[1]-b[1]:p<0?-1:q<0?1:p-q}).map(a=>a[0])}
+function sortInit(box,items,rowOf,idf,key,done){if(items.length<2)return;
+ const ord=ordSort(items,key,idf);ord.forEach(x=>box.appendChild(x));
+ const fix=()=>[...box.children].forEach((c,n)=>{if(c.dataset.bt!=null)c.style.borderTop=n?'1px solid var(--bd)':'0'});fix();
+ ord.forEach(it=>{const r=rowOf(it),g=document.createElement('span');g.className='grip';g.textContent='⠿';g.title='Drag to move';g.setAttribute('aria-label','Drag to move');g.onclick=e=>e.stopPropagation();
+  g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();try{g.setPointerCapture(e.pointerId)}catch(x){}
+   const r0=it.getBoundingClientRect(),off=e.clientY-r0.top;let y=e.clientY,run=true;it.classList.add('dragging');
+   const place=()=>{it.style.transform='';const nt=it.getBoundingClientRect().top;it.style.transform='translateY('+(y-off-nt)+'px)'};
+   const step=()=>{if(!run)return;if(y<90)scrollBy(0,-12);else if(y>innerHeight-90)scrollBy(0,12);
+    it.style.transform='';const h=it.getBoundingClientRect().height,c=y-off+h/2;let p=it.previousElementSibling,n=it.nextElementSibling;
+    if(p){const b=p.getBoundingClientRect();if(c<b.top+b.height/2)box.insertBefore(it,p)}
+    else{}
+    n=it.nextElementSibling;if(n){const b=n.getBoundingClientRect();if(c>b.top+b.height/2)box.insertBefore(n,it)}
+    place();requestAnimationFrame(step)};
+   const mv=ev=>{y=ev.clientY},up=()=>{run=false;g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);it.classList.remove('dragging');it.style.transform='';fix();
+    if(done){done([...box.children].filter(c=>c.dataset&&c.dataset.ix!=null).map(idf));return}const ids=[...box.children].map(idf),rest=(db.ord[key]||[]).filter(x=>ids.indexOf(x)<0);db.ord[key]=ids.concat(rest);save()};
+   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);requestAnimationFrame(step)};
+  r.insertBefore(g,r.firstChild)})}
+function sortAll(){
+ if(v.n==='list'){const rows=[...document.querySelectorAll('.card.row[onclick^="openDoc("]')];
+  if(rows.length>1&&rows.every(r=>r.parentNode===rows[0].parentNode)){const box=document.createElement('div');rows[0].parentNode.insertBefore(box,rows[0]);
+   sortInit(box,rows,r=>r,r=>(r.getAttribute('onclick').match(/openDoc\('([^']+)'/)||[])[1],'d'+v.t)}}
+ const jr=[...document.querySelectorAll('div[onclick^="sxp["]')],ps=[];jr.forEach(r=>{if(ps.indexOf(r.parentNode.parentNode)<0)ps.push(r.parentNode.parentNode)});
+ ps.forEach(box=>{const its=[...box.children].filter(c=>c.firstElementChild&&(c.firstElementChild.getAttribute('onclick')||'').indexOf('sxp[')===0);
+  its.forEach(c=>c.dataset.bt='1');
+  sortInit(box,its,c=>c.firstElementChild,c=>(c.firstElementChild.getAttribute('onclick').match(/sxp\['([^']+)'/)||[])[1],'jobs')})}
+{const _r5=render;render=function(){_r5();try{sortAll()}catch(e){console.error(e)}}}
+
+/* ===== v132 ===== */
+function gName(d){return String((d.agent||'').trim()||(d.client||'').trim()).split(/\s+/)[0]||'there'}
+function addLineAt(i){cur.items.splice(i+1,0,{desc:'',qty:1,price:0});render();const e=document.querySelectorAll('.it:has(select[aria-label])')[i+1];if(e){const f=e.querySelector('input,textarea');if(f){f.focus();f.scrollIntoView({block:'center'})}}}
+{const _sd=saveDoc;saveDoc=function(){if(!cur)return;
+ if(cur.co)cur.co=cur.co.toUpperCase();
+ if(!(cur.site||'').trim()){toast('Add the job address first');return}
+ if(isNew&&!(cur.co||'').trim()&&!cur._coOk){confirmBox('No company name added. Is this a private client?','Yes, save without',()=>{cur._coOk=1;saveDoc()});return}
+ delete cur._coOk;return _sd()}}
+{const _qs=quickSave;quickSave=function(s){if(cur&&!(cur.site||'').trim()){toast('Add the address first');return}return _qs(s)}}
+{const _r6=render;render=function(){_r6();try{if(v.n==='edit'||v.n==='quick'){const its=[...document.querySelectorAll('.it')].filter(x=>x.querySelector('select[aria-label]'));
+ if(its.length>1){const box=document.createElement('div');its[0].before(box);its.forEach((x,n)=>{x.dataset.ix=n;box.appendChild(x)});
+  sortInit(box,its,x=>x,x=>x.dataset.ix,null,ids=>{cur.items=ids.map(k=>cur.items[+k]);render()});
+  box.querySelectorAll('.it>.grip').forEach(g=>{g.classList.add('bar');g.textContent='\u283f'})}}}catch(e){console.error(e)}}}
+
+/* ===== v133 ===== */
+function agKey(d){return(d.co||'').trim()?'C:'+d.co.trim().toUpperCase():(d.client||'').trim()?'N:'+d.client.trim().toUpperCase():''}
+function agFor(d){const k=agKey(d);return k&&db.coAg&&db.coAg[k]||''}
+function agRemember(d){const k=agKey(d),a=(d.agent||'').trim();if(k&&a){db.coAg=db.coAg||{};db.coAg[k]=a}}
+CO_SET['cur.co']=x=>{const old=agFor(cur);cur.co=x;const a=agFor(cur),cu=(cur.agent||'').trim();if(a&&(!cu||cu===old)){cur.agent=a;const i=document.querySelector('input[oninput="cur.agent=this.value"]');if(i)i.value=a}};
+{const _sd7=saveDoc;saveDoc=function(){if(cur){if(!(cur.agent||'').trim()){const a=agFor(cur);if(a)cur.agent=a}agRemember(cur)}return _sd7()}}
+{const _r7=render;render=function(){if(cur&&cur.type&&(v.n==='edit'||v.n==='quick')&&!(cur.agent||'').trim()){const a=agFor(cur);if(a)cur.agent=a}_r7()}}
+
+/* ===== v136 ===== */
+function cleanTx(t){return String(t==null?'':t).replace(/[   -   　]/g,' ').replace(/[​-‍⁠﻿]/g,'').replace(/\r\n?/g,'\n').replace(/[ \t]{2,}/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
+document.addEventListener('paste',e=>{const t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName)||/^(number|date|file|checkbox|time)$/.test(t.type))return;
+ const x=e.clipboardData&&e.clipboardData.getData('text/plain');if(x==null)return;e.preventDefault();let c=cleanTx(x);if(t.tagName==='INPUT')c=c.replace(/\s*\n+\s*/g,' ');
+ try{t.setRangeText(c,t.selectionStart,t.selectionEnd,'end')}catch(err){t.value+=c}t.dispatchEvent(new Event('input',{bubbles:true}))},true);
+{const _sd8=saveDoc;saveDoc=function(){if(cur){['client','agent','co','site','ref','wo','notes'].forEach(k=>{if(typeof cur[k]==='string')cur[k]=cleanTx(cur[k])});(cur.items||[]).forEach(i=>{i.desc=cleanTx(i.desc)});(cur.mats||[]).forEach(m=>{m.name=cleanTx(m.name)})}return _sd8()}}
+
+/* ===== v137 ===== */
+function parseEnq(t){t=String(t||'').replace(/\r/g,'').replace(/ /g,' ');const o={items:[]},L=t.split('\n').map(x=>x.trim()),NZ=L.filter(Boolean),own=String(db.s.email||'').toLowerCase(),ownPh=String(db.s.phone||'').replace(/\D/g,''),
+ RE_EM=/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/gi,RE_PH=/(?:\+?61[\s-]?|0)(?:4(?:[\s-]?\d){8}|[2378](?:[\s-]?\d){8})/g,nm=x=>String(x||'').replace(/[<>"]/g,'').replace(/\s+/g,' ').trim();
+ const isPh=x=>{const d=String(x).replace(/\D/g,'');return d&&d.slice(-9)!==ownPh.slice(-9)};
+ // sender
+ let fr=null;const re=/^\s*From:\s*"?([^"<\n]*?)"?\s*<([^>\n]+)>/gmi;let m;while((m=re.exec(t))){if(m[2].toLowerCase()!==own){fr=m;break}}
+ if(fr){const n=nm(fr[1]);if(n&&!/@/.test(n))o.agent=n;o.email=fr[2].trim()}
+ // sign-off
+ let so=-1;NZ.forEach((l,i)=>{if(so<0&&/^(kind regards|best regards|warm regards|regards|many thanks|thanks|thank you|cheers|sincerely|yours sincerely)[,!.]*$/i.test(l))so=i});
+ let after=[];if(so>=0){after=NZ.slice(so+1,so+8);const n=nm(after[0]);if(n&&n.length<40&&!/[@\d]/.test(n)&&!o.agent&&n.toLowerCase()!==String(db.s.contact||'').toLowerCase())o.agent=n}
+ if(!o.email){const e=(t.match(RE_EM)||[]).filter(x=>x.toLowerCase()!==own);if(e[0])o.email=e[0]}
+ // labelled lines
+ const lab=(re2)=>{for(const l of NZ){const k=re2.exec(l);if(k)return k[1].trim()}return''};
+ let ten=lab(/^(?:tenant|occupant|resident|tenants?\s*name|contact\s*name|customer|client)\s*(?:name)?\s*[:\-]\s*(.+)$/i);
+ if(ten){const tp=(ten.match(RE_PH)||[])[0];if(tp)o.tenPh=fmtPh(tp.replace(/\s+/g,' ').trim());ten=nm(ten.replace(RE_PH,'').replace(RE_EM,'').replace(/[,;|\-–]+\s*$/,''));if(ten)o.client=ten}
+ const ag=lab(/^(?:agent|property\s*manager|pm|managing\s*agent|requested\s*by)\s*[:\-]\s*(.+)$/i);if(ag){const n=nm(ag.replace(RE_PH,'').replace(RE_EM,'').replace(/[,;|\-–]+\s*$/,''));if(n)o.agent=n}
+ const co=lab(/^(?:agency|company|office|real\s*estate|managed\s*by)\s*[:\-]\s*(.+)$/i);if(co)o.co=nm(co).toUpperCase();
+ const wo=lab(/^(?:wo|w\/o|work\s*order|job|po|order|ref|reference)\s*(?:no\.?|number|#)?\s*[:#\-]\s*([A-Z0-9][A-Z0-9\-\/ ]{2,20})$/i);if(wo)o.wo=wo.trim();
+ else{const k=/\b(?:WO|W\/O|work\s*order|PO)\s*(?:no\.?|number|#)?\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-\/]{3,})/i.exec(t);if(k)o.wo=k[1]}
+ // phone: after sign-off first, else first not on tenant line
+ const tenLine=NZ.find(l=>/^(?:tenant|occupant|resident|tenants?\s*name|contact\s*name|customer|client)/i.test(l))||'';
+ const cand=(arr)=>{for(const l of arr){if(l===tenLine)continue;const p=(l.match(RE_PH)||[]).find(isPh);if(p)return fmtPh(p.replace(/\s+/g,' ').trim())}return''};
+ o.phone=cand(after)||cand(NZ);
+ // address
+ let ad=lab(/^(?:address|property|site|job\s*address|property\s*address|location)\s*[:\-]\s*(.+)$/i);
+ if(!ad){const tb=t.replace(/^\s*Subject:.*$/mi,''),r0=/\b(?:(?:unit|u|apt|flat)\s*)?\d+[A-Za-z]?(?:\s*\/\s*\d+[A-Za-z]?)?\s+[A-Z][A-Za-z']+(?:\s[A-Z][A-Za-z']+)?\s(?:St|Street|Rd|Road|Ave|Avenue|Pl|Place|Dr|Drive|Ct|Court|Cres|Crescent|Cr|Ln|Lane|Way|Blvd|Hwy|Pde|Parade|Tce|Terrace|Cl|Close|Cct|Circuit)\b\.?(?:,?\s+[A-Z][A-Za-z']+(?:\s[A-Z][A-Za-z']+)?)?(?:,?\s*(?:NSW|ACT|VIC|QLD|SA|WA|TAS|NT))?(?:\s+\d{4})?/.exec(tb);if(r0)ad=r0[0]}
+ if(ad)o.site=nm(ad.replace(/\s+/g,' ')).replace(/[,.;]+$/,'');
+ // subject
+ const sj=/^\s*Subject:\s*(.+)$/mi.exec(t);if(sj){const x=nm(sj[1].replace(/^((re|fwd?|fw):\s*)+/i,''));if(x)o.ref=x.length>90?x.slice(0,87)+'...':x}
+ // items
+ NZ.forEach(l=>{const b=/^(?:[•●▪\-*–—]|\d{1,2}[.)])\s+(.+)$/.exec(l);if(!b)return;let x=b[1];if(RE_EM.test(x)||(x.match(RE_PH)||[]).length){RE_EM.lastIndex=0;return}RE_EM.lastIndex=0;
+  let pr=0;const pm=/\$\s?([\d,]+(?:\.\d{1,2})?)\s*(?:\+\s*gst|inc\.?\s*gst|ex\.?\s*gst)?\s*$/i.exec(x);if(pm){pr=+pm[1].replace(/,/g,'');x=x.slice(0,pm.index)}
+  x=x.replace(/[\s\-–—:=]+$/,'').trim();if(x.length>2)o.items.push({desc:x,qty:1,price:pr})});
+ // known company
+ if(!o.co){const low=t.toLowerCase();const k=coList().filter(c=>low.indexOf(c.toLowerCase())>=0).sort((a,b)=>b.length-a.length)[0];if(k)o.co=k.toUpperCase()}
+ if(!o.co&&o.agent&&db.coAg){for(const k in db.coAg){if(k[0]==='C'&&db.coAg[k].toLowerCase()===o.agent.toLowerCase()){o.co=k.slice(2);break}}}
+ if(o.tenPh)o.notes='Tenant contact: '+(o.client||'')+' '+o.tenPh;
+ return o}
+function fillOpen(){const o=overlay('<h3 style="margin:0 0 6px">✨ Fill from an email or text</h3><p class="mu" style="margin:0 0 8px">Paste the email or message. It is read on your phone only. You will see what it found before anything is filled in.</p><textarea id="fpt" rows="7" placeholder="Paste here…"></textarea><div class="grid" style="margin-top:10px"><button class="btn" id="fpx">Cancel</button><button class="btn p" id="fpg">Read it</button></div><div id="fpr"></div>');
+ o.querySelector('#fpx').onclick=()=>o.remove();setTimeout(()=>{try{o.querySelector('#fpt').focus()}catch(e){}},50);
+ o.querySelector('#fpg').onclick=()=>{const r=parseEnq(o.querySelector('#fpt').value),rows=[['Tenant name',r.client],['Agent name',r.agent],['Company',r.co],['Email',r.email],['Mobile',r.phone],['Address',r.site],['WO number',r.wo],['For',r.ref],['Notes',r.notes]].filter(x=>x[1]),box=o.querySelector('#fpr');
+  box.innerHTML=(rows.length||r.items.length?'<p style="margin:12px 0 4px"><b>Found</b></p>'+rows.map(x=>'<div class="mu"><b>'+x[0]+':</b> '+esc(x[1])+'</div>').join('')+(r.items.length?'<div class="mu"><b>Lines:</b></div>'+r.items.map(i=>'<div class="mu">• '+esc(i.desc)+(i.price?' · '+fmt(i.price):' · price to add')+'</div>').join(''):'')+'<p class="mu" style="margin:8px 0">Only empty boxes are filled. Check everything after.</p><button class="btn p full" id="fpa">Fill my '+(cur&&cur.type||'quote')+'</button>':'<p class="mu" style="margin-top:12px">Nothing could be found. Try pasting more of the email, with the address and the list of jobs.</p>');
+  const a=box.querySelector('#fpa');if(a)a.onclick=()=>{fillApply(r);o.remove()}}}
+function fillApply(r){const d=cur;['client','agent','co','email','phone','site','wo','ref'].forEach(k=>{if(r[k]&&!String(d[k]||'').trim())d[k]=r[k]});if(r.notes&&!(d.notes||'').trim())d.notes=r.notes;
+ if(r.items.length){const em=d.items.every(i=>!i.desc&&!+i.price);d.items=(em?[]:d.items).concat(r.items)}render();toast('Filled in. Please check it.')}
+/* measurement sketches */
+function skHtml(d){const a=(d.sk||[]).filter(s=>!s.hide);return a.length?`<h2>Measurements</h2><div class="keep">${a.map(s=>`<img src="${s.img}" alt="Measurement sketch" style="width:100%;max-width:560px;display:block;margin:6px 0;border:1px solid #ddd;border-radius:6px">`).join('')}</div>`:''}
+function skEdit(d){const a=d.sk||[];return `<h2>Measurements <span class="mu" style="font-weight:400">(optional)</span></h2><div class="card">${a.map((s,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;${i?'border-top:1px solid var(--bd)':''}"><img src="${s.img}" alt="Sketch ${i+1}" style="width:96px;height:68px;object-fit:contain;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer" onclick="skOpen(${i})"><div style="flex:1;min-width:0"><b>Sketch ${i+1}</b> <span class="mu">tap to edit</span><label style="display:flex;gap:8px;align-items:center;margin:4px 0 0"><input type="checkbox" style="width:22px;min-height:22px" ${s.hide?'':'checked'} onchange="cur.sk[${i}].hide=!this.checked"> Show on the ${d.type}</label></div><button class="x" aria-label="Delete sketch" onclick="rm('sk',${i})">✕</button></div>`).join('')}${a.length<4?`<button class="btn full" style="margin-top:${a.length?8:0}px" onclick="skOpen(-1)">✏️ Draw a measurement sketch</button>`:''}</div>`}
+function skOpen(idx){cur.sk=cur.sk||[];let sh=idx>=0?JSON.parse(JSON.stringify(cur.sk[idx].sh||[])):[],tool='dim',tmp=null,pend=null;
+ const o=document.createElement('div');o.className='skw';
+ o.innerHTML='<div class="skb"><button data-t="dim" class="on">↔ Measure</button><button data-t="pen">✏️ Pen</button><button data-t="box">▭ Box</button><button data-t="txt">🔤 Text</button><button id="sku">↩ Undo</button><button id="skc">🗑 Clear</button></div><div class="skm">Drag to draw a line, then write the measurement.</div><div class="skc"><canvas></canvas></div><div class="skp" hidden><input id="skt" placeholder="e.g. 2400 mm" autocomplete="off"><button class="btn p" id="sko">Add</button><button class="btn" id="sks">Skip</button></div><div class="skf"><button class="btn" id="skx">Cancel</button><button class="btn p" id="skd">Done</button></div>';
+ document.body.appendChild(o);const cv=o.querySelector('canvas'),pt0=innerHeight>innerWidth*1.15,W=pt0?800:900,H=pt0?1000:640;cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const draw=(grid)=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);if(grid){g.strokeStyle='#e6edf2';g.lineWidth=1;for(let x=30;x<W;x+=30){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=30;y<H;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+  g.lineCap='round';g.lineJoin='round';[...sh,...(tmp?[tmp]:[])].forEach(s=>{g.strokeStyle='#10222e';g.lineWidth=4;g.fillStyle='#10222e';
+   if(s.t==='pen'){g.beginPath();s.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}
+   else if(s.t==='box'){g.strokeRect(Math.min(s.a[0],s.b[0]),Math.min(s.a[1],s.b[1]),Math.abs(s.b[0]-s.a[0]),Math.abs(s.b[1]-s.a[1]))}
+   else if(s.t==='dim'){g.beginPath();g.moveTo(s.a[0],s.a[1]);g.lineTo(s.b[0],s.b[1]);g.stroke();const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*14,ny=dx/L*14;[s.a,s.b].forEach(q=>{g.beginPath();g.moveTo(q[0]-nx,q[1]-ny);g.lineTo(q[0]+nx,q[1]+ny);g.stroke()});if(s.txt)lab(s.txt,(s.a[0]+s.b[0])/2,(s.a[1]+s.b[1])/2)}
+   else if(s.t==='txt'){lab(s.txt,s.p[0],s.p[1])}})};
+ const lab=(t,x,y)=>{const fs=Math.round(W/26);g.font='bold '+fs+'px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(t).width+14;g.fillStyle='#fff';g.fillRect(x-w/2,y-fs*.7,w,fs*1.4);g.fillStyle='#b3341f';g.fillText(t,x,y+1)};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)*W/r.width),Math.round((e.clientY-r.top)*H/r.height)]};
+ const msg=o.querySelector('.skm'),pp=o.querySelector('.skp'),ti=o.querySelector('#skt');
+ const ask=(s,txt)=>{pend=s;pp.hidden=false;ti.value='';ti.placeholder=txt;setTimeout(()=>ti.focus(),30)};
+ const fin=(ok)=>{if(pend){if(ok&&ti.value.trim()){pend.txt=ti.value.trim();sh.push(pend)}else if(pend.t==='dim'){sh.push(pend)}}pend=null;pp.hidden=true;draw(true)};
+ o.querySelector('#sko').onclick=()=>fin(true);o.querySelector('#sks').onclick=()=>fin(false);ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}};
+ o.querySelectorAll('.skb [data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;o.querySelectorAll('.skb [data-t]').forEach(x=>x.classList.toggle('on',x===b));msg.textContent={dim:'Drag to draw a line, then write the measurement.',pen:'Draw freely with your finger.',box:'Drag to draw a box, such as a door or window.',txt:'Tap where you want to write a note.'}[tool]});
+ o.querySelector('#sku').onclick=()=>{sh.pop();draw(true)};o.querySelector('#skc').onclick=()=>{sh=[];draw(true)};
+ let on=false;cv.style.touchAction='none';
+ cv.onpointerdown=e=>{if(pend)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=pt(e);
+  if(tool==='txt'){ask({t:'txt',p},'Write a note');return}on=true;tmp=tool==='pen'?{t:'pen',p:[p]}:{t:tool,a:p,b:p};draw(true)};
+ cv.onpointermove=e=>{if(!on||!tmp)return;const p=pt(e);if(tmp.t==='pen')tmp.p.push(p);else tmp.b=p;draw(true)};
+ const up=()=>{if(!on)return;on=false;const s=tmp;tmp=null;if(!s){draw(true);return}
+  if(s.t==='pen'){if(s.p.length>1)sh.push(s)}else if(s.t==='box'){if(Math.abs(s.b[0]-s.a[0])>8&&Math.abs(s.b[1]-s.a[1])>8)sh.push(s)}else if(s.t==='dim'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>12){draw(true);ask(s,'Measurement, e.g. 2400 mm');return}}draw(true)};
+ cv.onpointerup=up;cv.onpointercancel=up;
+ o.querySelector('#skx').onclick=()=>o.remove();
+ o.querySelector('#skd').onclick=()=>{if(pend)fin(true);if(!sh.length){o.remove();return}draw(false);const img=cv.toDataURL('image/png');const r={img,sh,hide:idx>=0?!!cur.sk[idx].hide:false};if(idx>=0)cur.sk[idx]=r;else cur.sk.push(r);o.remove();render()};
+ draw(true)}
+{const _r9=render;render=function(){_r9();try{if((v.n==='edit'||v.n==='quick')&&cur){const h=document.querySelector('#app h1');if(h&&!document.getElementById('fillb'))h.insertAdjacentHTML('afterend','<button class="btn full" id="fillb" style="margin:0 0 10px" onclick="fillOpen()">✨ Fill from an email or text</button>')}}catch(e){console.error(e)}}}
+
+/* ===== v140: completion report, profit per job, yearly reminders, tax helpers ===== */
+const sumA=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+/* ---------- completion report ---------- */
+function repDoc(j){return jobInvDoc(j)||db.docs.find(x=>x.type==='quote'&&j.doc&&x.num===j.doc)||null}
+function repWork(j){const d=repDoc(j),L=d?d.items.filter(i=>i.desc).map(i=>String(i.desc).split('\n')[0]):[];return L.length?L:[j.title].filter(Boolean)}
+async function repPh(j){const o={b:[],a:[]};for(const p of(j.ph||[])){try{const r=await PDB.get(p.id);if(r&&r.data&&o[p.k])o[p.k].push(r.data)}catch(e){}}return o}
+function repHtml(j,note,ph){const s=db.s,d=repDoc(j)||{},co=String(j.for||d.co||'').toUpperCase(),kv=r=>`<table class="kv">${r.filter(x=>x[1]).map(x=>`<tr><td style="white-space:nowrap;padding-right:14px">${x[0]}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`,
+ grid=(L,lab)=>L.length?`<h2>${lab}</h2><div class="keep" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${L.slice(0,8).map(u=>`<img src="${u}" alt="${lab} photo" style="width:100%;height:190px;object-fit:cover;border-radius:6px;display:block">`).join('')}</div>`:'';
+ return `<div class="doc"><div class="wm">SYDNEY SHINE PROPERTY SERVICES PTY LTD</div>
+ <div class="hd">${s.logo?`<img class="dl" src="${s.logo}" alt="">`:'<span></span>'}<div class="bn"><div class="b1">Sydney Shine</div><div class="b2">Property Services PTY LTD.</div><div class="b3">Quality Is Our Business!!!</div></div>
+ <div class="lic"><div><span>ABN</span><b>${esc(s.abn)}</b></div><div><span>Contractor LIC</span><b>${esc(s.lic1)}</b></div><div><span>Security LIC</span><b>${esc(s.lic2)}</b></div></div></div>
+ <div class="tt"><span></span><b class="ti">JOB COMPLETION REPORT</b><b class="dt">${esc(dfmt(doneK(j)))}</b></div>
+ <div class="two"><div class="bx"><h3>Property</h3>${kv([['Address',j.site],['Completed',dfmt(doneK(j))],['Company',co],['Agent',d.agent],['WO No',d.wo]])}</div><div class="bx"><h3>Contractor</h3>${kv([['Name',s.contact],['Phone',s.phone],['Email',s.email]])}</div></div>
+ <h2>Work completed</h2><div class="mu">${repWork(j).map(x=>'✓ '+esc(x)).join('<br>')}</div>
+ ${note?`<h2>Notes</h2><div class="mu">${esc(note).replace(/\n/g,'<br>')}</div>`:''}
+ ${grid(ph.b,'Before')}${grid(ph.a,'After')}
+ <div class="keep" style="margin-top:18px;text-align:center;color:#444;font-size:13px"><b>Thank you for choosing Sydney Shine Property Services.</b><br>Fully licenced and fully insured. ${esc(s.phone||'')} · ${esc(s.email||'')}</div></div>`}
+async function repMake(j,note){const ph=await repPh(j),html=repHtml(j,note,ph),_v=view,_df=docFile,_c=cur;let f;
+ const nm='Report_'+String(j.site||j.title||'job').replace(/[^A-Za-z0-9 ]+/g,' ').trim().replace(/\s+/g,'_')+'.pdf';
+ try{view=()=>html;docFile=()=>nm;cur=_c||{};f=await makePdf(1.6,.8)}finally{view=_v;docFile=_df;cur=_c}return f}
+function repOpen(id){const j=db.jobs.find(x=>x.id===id);if(!j)return;const nB=(j.ph||[]).filter(p=>p.k==='b').length,nA=(j.ph||[]).filter(p=>p.k==='a').length,d=repDoc(j)||{},who=(d.agent||d.client||j.client||'the agent');
+ const o=overlay(`<h3 style="margin:0 0 6px">📋 Job completion report</h3><p class="mu" style="margin:0 0 8px">A neat PDF for ${esc(who)} with the address, the work done and your photos (${nB} before, ${nA} after).</p>${nB+nA?'':'<p class="mu" style="color:var(--bad)">No photos yet. Open the job and add Before and After photos for a stronger report.</p>'}<label>Note for the agent (optional)</label><textarea id="rpn" rows="3" placeholder="e.g. Replaced the tap washer. All working. Tenant was home.">${esc(j.repNote||'')}</textarea><div class="grid" style="margin-top:10px"><button class="btn" id="rpx">Close</button><button class="btn p" id="rpg">Make PDF</button></div><div id="rpr" style="margin-top:10px"></div>`);
+ o.querySelector('#rpx').onclick=()=>o.remove();
+ o.querySelector('#rpg').onclick=async()=>{const b=o.querySelector('#rpg'),r=o.querySelector('#rpr');b.disabled=true;b.textContent='Making…';const note=o.querySelector('#rpn').value.trim();j.repNote=note;
+  let f;try{f=await repMake(j,note)}catch(e){console.error(e);r.innerHTML='<p class="mu" style="color:var(--bad)">Could not make the PDF. Check your internet once, then try again.</p>';b.disabled=false;b.textContent='Make PDF';return}
+  b.textContent='Make again';b.disabled=false;
+  const first=gName(d.client||d.agent?d:{client:j.client}),s=db.s,txt='Hi '+first+',\n\nPlease find attached the job completion report for '+(j.site||j.title||'the job')+'.\n\nKind regards,\n'+[s.contact,s.name,s.phone].filter(Boolean).join('\n');
+  r.innerHTML='<p class="mu" style="margin:0 0 6px">✅ Report ready ('+Math.round(f.size/1024)+' KB)</p><button class="btn p full" id="rps">📤 Send or share</button><button class="btn full" id="rpd" style="margin-top:8px">⬇️ Save PDF</button>';
+  const mark=()=>{j.repAt=today();save()};
+  r.querySelector('#rps').onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name,text:txt});mark()}catch(e){if(!e||e.name!=='AbortError')toast('Could not share. Use Save PDF.')}}else r.querySelector('#rpd').click()};
+  r.querySelector('#rpd').onclick=async()=>{let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(x){}try{if(dl)await dl.save({filename:f.name,data:f});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}mark();toast('PDF saved')}catch(e){toast('Could not save the PDF here')}}}}
+/* ---------- profit per job ---------- */
+const JT=[['Gutters',/gutter/i],['Pressure washing',/pressure\s*(wash|clean)|high.?pressure|\bwash(ing)?\b/i],['Painting',/paint/i],['Taps and plumbing',/\btap|toilet|leak|plumb|shower|basin|drain|cistern/i],['Doors and locks',/door|lock|handle|hinge/i],['Fences and decks',/fence|deck|gate|pergola/i],['Windows and screens',/window|screen|glass|blind/i],['Walls and tiling',/plaster|gyprock|wall|ceiling|render|tile|grout|silicone|seal/i],['Lights and alarms',/light|globe|smoke|alarm|fan|power/i],['Garden',/lawn|garden|mow|hedge|tree|weed/i],['Cleaning and rubbish',/clean|rubbish|removal|tip run/i],['Assembly and mounting',/assembl|install|mount|\btv\b|shelf|curtain/i]];
+const jType=j=>{const d=repDoc(j),tt=[j.title||'',d?d.items.map(i=>i.desc).join(' '):''];for(const t of tt)for(const k of JT)if(k[1].test(t))return k[0];return'Other'};
+function jobMoney(j){const d=repDoc(j);if(!d)return null;const rev=tot(d).sub,mat=sumA(j.costs||[],x=>x.a),est=j.actMin==null,mins=est?jdur(j):+j.actMin,rate=+db.s.rate||0,lab=mins/60*rate;return{j,d,rev,mat,mins,est,lab,profit:rev-mat-lab,hr:mins>0?(rev-mat)/(mins/60):0,inv:d.type==='invoice'}}
+function pfSet(x){db.s.rate=Math.max(0,+x||0);save()}
+function profit(){const[a,b]=dpRange(),all=db.jobs.filter(j=>j.status==='Done'&&doneK(j)>=a&&doneK(j)<=b),M=all.map(jobMoney).filter(x=>x&&x.rev>0),no=all.length-M.length,rate=+db.s.rate||0;
+ const grp={};M.forEach(m=>{const k=jType(m.j),g=grp[k]=grp[k]||{n:0,rev:0,mat:0,min:0,pr:0};g.n++;g.rev+=m.rev;g.mat+=m.mat;g.min+=m.mins;g.pr+=m.profit});
+ const gl=Object.keys(grp).map(k=>Object.assign({k},grp[k],{hr:grp[k].min>0?(grp[k].rev-grp[k].mat)/(grp[k].min/60):0})).sort((x,y)=>y.hr-x.hr),T={rev:sumA(M,m=>m.rev),mat:sumA(M,m=>m.mat),pr:sumA(M,m=>m.profit),min:sumA(M,m=>m.mins)},col=h=>!rate?'':h>=rate?'color:var(--ok)':'color:var(--bad)';
+ return `<h1>💰 Profit per job</h1><div class="dp">${Object.keys(dpLab).map(k=>`<button class="${dp===k?'on':''}" onclick="dp='${k}';render()">${dpLab[k]}</button>`).join('')}</div>
+ <div class="card"><label style="margin-top:0">What is your time worth per hour? <span class="mu">(optional)</span></label><input type="number" inputmode="decimal" value="${rate||''}" placeholder="e.g. 70" onchange="pfSet(this.value);render()"><p class="mu" style="margin:6px 0 0">${rate?'Profit takes off your time at '+fmt(rate)+' an hour.':'Leave empty to see profit before your own time.'}</p></div>
+ <div class="dhero"><div class="dh1"><span>Profit · ${dpLab[dp].toLowerCase()}</span><b>${fmt(T.pr)}</b><span>${M.length} job${M.length===1?'':'s'} with a quote or invoice</span></div><div class="dh2"><div><span>Charged</span><b>${fmt(T.rev)}</b></div><div><span>Materials</span><b>${fmt(T.mat)}</b></div></div></div>
+ ${no?`<p class="mu">${no} done job${no===1?'':'s'} left out because there is no quote or invoice linked.</p>`:''}
+ ${gl.length?`<h2>Which jobs make money</h2><div class="card" style="padding:0;overflow:hidden">${gl.map((g,i)=>`<div class="nr" style="${i?'':'border-top:0'}"><span class="n"><b>${esc(g.k)}</b><div class="s">${g.n} job${g.n===1?'':'s'} · charged ${fmt(g.rev)} · ${hmT(g.min)}</div></span><b style="${col(g.hr)};white-space:nowrap">${fmt(g.hr)}/hr</b></div>`).join('')}</div><p class="mu" style="margin:6px 0 0">The money per hour is what you charged, minus materials, divided by the hours you spent.</p>`:'<p class="mu">Nothing to show yet. Finish a job that has a quote or invoice, and add the time and materials in its Private job costs.</p>'}
+ ${M.length?`<h2>Each job</h2>`+M.sort((x,y)=>doneK(y.j).localeCompare(doneK(x.j))).map(m=>`<div class="card" onclick="editJ('${m.j.id}')" style="cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(m.j.title||'Job')}</b><b style="${m.profit<0?'color:var(--bad)':'color:var(--ok)'}">${fmt(m.profit)}</b></div><div class="mu">${esc([m.j.client,suburb(m.j)].filter(Boolean).join(' · '))} · ${dsh(doneK(m.j))}</div><div class="mu">Charged ${fmt(m.rev)} · materials ${fmt(m.mat)} · ${hmT(m.mins)}${m.est?' (planned time)':''}${m.mins?' · <span style="'+col(m.hr)+'">'+fmt(m.hr)+'/hr</span>':''}</div></div>`).join(''):''}
+ <button class="btn full" style="margin-top:10px" onclick="go('dash')">Back to dashboard</button>`}
+/* ---------- yearly reminders ---------- */
+const RECUR=/gutter|pressure|window clean|smoke alarm|annual|yearly|service|inspection/i;
+const againM=j=>j.again!=null?+j.again:(RECUR.test(j.title||'')?12:0);
+function againItems(){const L=[],t=today();db.jobs.filter(j=>j.status==='Done'&&againM(j)>0).forEach(j=>{const m=againM(j),dn=doneK(j),x=new Date(dn+'T00:00');x.setMonth(x.getMonth()+m);const due=iso(x),n=Math.round((new Date(due+'T00:00')-new Date(t+'T00:00'))/864e5);
+  if(n>14||n<-90)return;if(j.agAt&&daysSince(j.agAt)<30)return;const sk=String(j.site||'').toLowerCase().trim(),ty=jType(j);
+  if(sk&&db.jobs.some(o=>o.id!==j.id&&o.status!=='Cancelled'&&String(o.site||'').toLowerCase().trim()===sk&&jType(o)===ty&&(o.date||'')>dn))return;
+  L.push({t:'🔁 Offer again: '+(j.title||'Job'),s:(suburb(j)||j.client||'')+' · done '+dfmt(dn)+' · '+(n>0?'due in '+n+' day'+(n===1?'':'s'):n===0?'due today':'due '+(-n)+' days ago'),b:'💬 Text',f:"againTxt('"+j.id+"')",c:''})});return L}
+{const _ni=needItems;needItems=function(){return _ni().concat(againItems())}}
+function againTxt(id){const j=db.jobs.find(x=>x.id===id);if(!j)return;const d=repDoc(j),ph=String((d&&dPhone(d))||jphone(j)||'').replace(/[^\d+]/g,'');
+ if(!ph){toast('Add a mobile for this client first');return}const s=db.s,m=againM(j),first=d?gName(d):((j.client||'').trim().split(/\s+/)[0]||'there'),when=m===12?'about a year':m===6?'about six months':'about '+m+' months';
+ j.agAt=today();save();render();openSms(ph,'Hi '+first+',\n\nIt has been '+when+' since we did the '+String(j.title||'job').toLowerCase()+(j.site?' at '+j.site:'')+'. Would you like me to book it in again?\n\nKind regards,\n'+[s.contact,s.name,s.phone].filter(Boolean).join('\n'))}
+function againSel(j){const m=againM(j);return `<label>🔁 Offer this job again later</label><select onchange="jc.again=+this.value">${[[0,'No reminder'],[3,'In 3 months'],[6,'In 6 months'],[12,'In 12 months']].map(o=>`<option value="${o[0]}" ${o[0]===m?'selected':''}>${o[1]}</option>`).join('')}</select><p class="sm" style="margin:6px 0 0">When it is time, it shows under Needs attention on Home with a one-tap text to the agent.</p>`}
+/* ---------- tax helpers ---------- */
+db.exp=db.exp||[];const RCAT=['Materials','Fuel','Tools and equipment','Insurance and licences','Phone and software','Other'];
+let tx={t:'gst',q:''};
+function qStart(d){const m=d.getMonth(),s=m>=9?9:m>=6?6:m>=3?3:0;return iso(new Date(d.getFullYear(),s,1))}
+function qSel(){if(!tx.q)tx.q=qStart(new Date());return tx.q}
+function qShift(n){const d=new Date(qSel()+'T00:00');d.setMonth(d.getMonth()+3*n);tx.q=iso(d);render()}
+function qRng(){const a=new Date(qSel()+'T00:00'),b=new Date(a.getFullYear(),a.getMonth()+3,0);return[iso(a),iso(b)]}
+function qLab(){const a=new Date(qSel()+'T00:00'),m=a.getMonth(),n=m===6?1:m===9?2:m===0?3:4,fy=m>=6?a.getFullYear():a.getFullYear()-1,M=x=>new Date(a.getFullYear(),m+x,1).toLocaleDateString('en-AU',{month:'short'});return M(0)+' to '+M(2)+' '+(m+2>11?a.getFullYear()+1:a.getFullYear())+' · Q'+n+' FY'+String(fy).slice(2)+'/'+String(fy+1).slice(2)}
+const inQ=x=>{const[a,b]=qRng();return!!x&&x>=a&&x<=b};
+function gstCalc(){const basis=db.s.gstBasis||'cash',inv=db.docs.filter(d=>d.type==='invoice'&&(basis==='cash'?(d.status==='Paid'&&inQ(d.paidAt||d.date)):inQ(d.date))),ex=(db.exp||[]).filter(e=>inQ(e.date));
+ const sales=sumA(inv,d=>tot(d).total),g1=sumA(inv,d=>tot(d).gst),spend=sumA(ex,e=>e.amt),cr=sumA(ex.filter(e=>e.gst),e=>(+e.amt||0)/11);return{basis,inv,ex,sales,g1,spend,cr,net:g1-cr}}
+function gstText(){const g=gstCalc();return 'GST summary '+qLab()+' ('+(g.basis==='cash'?'cash basis: invoices paid':'accrual basis: invoices issued')+')\nTotal sales including GST: '+fmt(g.sales)+'\nGST on sales: '+fmt(g.g1)+'\nTotal purchases: '+fmt(g.spend)+'\nGST on purchases: '+fmt(g.cr)+'\nNet GST '+(g.net>=0?'to pay':'refund')+': '+fmt(Math.abs(g.net))+'\n\nInvoices:\n'+g.inv.map(d=>d.num+' '+(d.paidAt||d.date)+' '+(d.client||'')+' '+fmt(tot(d).total)+' (GST '+fmt(tot(d).gst)+')').join('\n')+'\n\nReceipts:\n'+g.ex.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>e.date+' '+e.what+' ['+e.cat+'] '+fmt(e.amt)+(e.gst?' (GST '+fmt(e.amt/11)+')':' (no GST)')).join('\n')}
+async function gstCopy(){try{await navigator.clipboard.writeText(gstText());toast('Copied. Paste it into an email to your accountant.')}catch(e){toast('Copy is not allowed here')}}
+function tax(){const T=(k,l)=>`<button class="btn${tx.t===k?' p':''}" onclick="tx.t='${k}';render()">${l}</button>`;
+ return `<h1>🧾 Tax helpers</h1><div class="seg" style="grid-template-columns:repeat(3,1fr)">${T('gst','GST')}${T('rc','Receipts')}${T('km','Km log')}</div>`+(tx.t==='rc'?taxRc():tx.t==='km'?taxKm():taxGst())+`<p class="mu" style="margin-top:12px">These figures are a guide from what you entered in the app. They are not tax advice. Check them with your accountant or BAS agent before lodging.</p><button class="btn full" style="margin-top:6px" onclick="go('more')">Back</button>`}
+const qNav=()=>`<div class="grid" style="grid-template-columns:44px 1fr 44px;align-items:center;margin:4px 0 8px"><button class="btn" onclick="qShift(-1)" aria-label="Earlier">‹</button><div style="text-align:center"><b>${qLab()}</b></div><button class="btn" onclick="qShift(1)" aria-label="Later">›</button></div>`;
+function taxGst(){const g=gstCalc();return qNav()+`<div class="card"><div class="seg" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><button class="btn${g.basis==='cash'?' p':''}" onclick="db.s.gstBasis='cash';save();render()">Cash: when paid</button><button class="btn${g.basis==='acc'?' p':''}" onclick="db.s.gstBasis='acc';save();render()">Accrual: when invoiced</button></div><p class="mu" style="margin:0">Pick the way your accountant reports GST. ${g.basis==='cash'?'Only invoices marked Paid in this quarter count.':'Every invoice dated in this quarter counts.'}</p></div>
+ <div class="dhero"><div class="dh1"><span>Net GST ${g.net>=0?'to pay':'refund'}</span><b>${fmt(Math.abs(g.net))}</b><span>GST on sales minus GST on purchases</span></div><div class="dh2"><div><span>GST on sales</span><b>${fmt(g.g1)}</b></div><div><span>GST on purchases</span><b>${fmt(g.cr)}</b></div></div></div>
+ <div class="card"><div class="sum"><span>Total sales (with GST)</span><span>${fmt(g.sales)}</span></div><div class="sum"><span>Invoices counted</span><span>${g.inv.length}</span></div><div class="sum"><span>Total purchases (receipts)</span><span>${fmt(g.spend)}</span></div><div class="sum"><span>Receipts counted</span><span>${g.ex.length}</span></div></div>
+ <p class="mu">Only receipts you add under Receipts are counted as purchases. Materials typed into Private job costs are not.</p><button class="btn p full" onclick="gstCopy()">📋 Copy summary for my accountant</button>`}
+function taxRc(){const g=gstCalc(),L=g.ex.slice().sort((a,b)=>b.date.localeCompare(a.date));return qNav()+`<button class="btn p full" onclick="rcOpen()">📷 Add a receipt</button><p class="mu" style="margin:6px 0 10px">${L.length} receipt${L.length===1?'':'s'} · ${fmt(g.spend)} spent · ${fmt(g.cr)} GST you can claim. Photos stay on this device.</p>`+(L.length?L.map(e=>`<div class="card" onclick="rcOpen('${e.id}')" style="cursor:pointer;display:flex;gap:10px;align-items:center">${e.ph?`<img data-pid="${e.ph}" alt="Receipt" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--soft);flex:none">`:'<div style="width:56px;height:56px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none">🧾</div>'}<div style="flex:1;min-width:0"><b>${esc(e.what||'Receipt')}</b><div class="mu">${dfmt(e.date)} · ${esc(e.cat)}${e.gst?'':' · no GST'}</div></div><b>${fmt(e.amt)}</b></div>`).join(''):'<p class="mu">No receipts in this quarter yet.</p>')}
+let rcPh=null;
+function rcOpen(id){const e=id?(db.exp||[]).find(x=>x.id===id):null,x=e||{date:today(),what:'',amt:'',gst:true,cat:'Materials',jid:'',ph:''};rcPh=null;
+ const jobs=db.jobs.filter(j=>j.status!=='Cancelled').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,40);
+ const o=overlay(`<h3 style="margin:0 0 8px">${e?'Receipt':'Add a receipt'}</h3><div id="rcp" style="margin-bottom:8px">${x.ph?`<img data-pid="${x.ph}" alt="Receipt" style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--bd);border-radius:10px;background:#fff">`:''}</div><label class="btn full" style="margin:0 0 8px;color:var(--tx)">📷 ${x.ph?'Change photo':'Take or choose a photo'}<input id="rcf" type="file" accept="image/*" hidden></label><label>Date</label><input id="rcd" type="date" value="${esc(x.date)}"><label>What was it for?</label><input id="rcw" value="${esc(x.what)}" placeholder="e.g. Bunnings paint and brushes"><label>Total paid ($)</label><input id="rca" type="number" inputmode="decimal" value="${x.amt===''?'':esc(x.amt)}"><label style="display:flex;gap:8px;align-items:center"><input id="rcg" type="checkbox" style="width:22px;min-height:22px" ${x.gst?'checked':''}> Price includes GST</label><label>Type</label><select id="rcc">${RCAT.map(c=>`<option ${c===x.cat?'selected':''}>${c}</option>`).join('')}</select><label>For which job (optional)</label><select id="rcj"><option value="">Not for one job</option>${jobs.map(j=>`<option value="${j.id}" ${j.id===x.jid?'selected':''}>${esc((j.title||'Job')+' · '+(j.client||'')+' · '+dfmt(j.date))}</option>`).join('')}</select><div class="grid" style="margin-top:12px"><button class="btn" id="rcx">Close</button><button class="btn p" id="rcs">Save</button></div>${e?'<button class="btn d full" style="margin-top:8px" id="rcdel">Delete receipt</button>':''}`);
+ try{phLoad(o)}catch(er){}
+ o.querySelector('#rcx').onclick=()=>o.remove();
+ o.querySelector('#rcf').onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;try{rcPh=await shrink(f,1280);o.querySelector('#rcp').innerHTML=`<img src="${rcPh}" alt="Receipt" style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--bd);border-radius:10px;background:#fff">`}catch(er){toast('Could not read that photo')}};
+ o.querySelector('#rcs').onclick=async()=>{const amt=+o.querySelector('#rca').value;if(!(amt>0)){toast('Add the amount first');return}const r=e||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)};
+  r.date=o.querySelector('#rcd').value||today();r.what=o.querySelector('#rcw').value.trim();r.amt=amt;r.gst=o.querySelector('#rcg').checked;r.cat=o.querySelector('#rcc').value;r.jid=o.querySelector('#rcj').value;
+  if(rcPh){const pid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await PDB.put({id:pid,data:rcPh});r.ph=pid}catch(er){toast('Could not keep the photo, saved without it')}}
+  if(!e){db.exp=db.exp||[];db.exp.push(r)}save();o.remove();tx.q=qStart(new Date(r.date+'T00:00'));render();toast('Receipt saved')};
+ const dl=o.querySelector('#rcdel');if(dl)dl.onclick=()=>confirmBox('Delete this receipt?','Yes, delete',()=>{db.exp=db.exp.filter(y=>y.id!==e.id);save();o.remove();render()},1)}
+/* km log */
+function fyRange(){const t=new Date(),y=t.getMonth()>=6?t.getFullYear():t.getFullYear()-1;return[y+'-07-01',(y+1)+'-06-30']}
+function kmDays(){const[a,b]=fyRange(),kd=db.s.kmDay||{},ds=new Set(Object.keys(kd));db.jobs.forEach(j=>{if(j.status==='Done'&&j.km)ds.add(doneK(j))});const t=today(),out=[];
+ ds.forEach(d=>{if(d<a||d>b||d>t)return;const jk=db.jobs.filter(j=>j.status==='Done'&&doneK(j)===d).reduce((s,j)=>s+(+j.km||0),0),man=kd[d]!=null;out.push({d,km:man?+kd[d]:jk,src:man?'route or typed':'from jobs'})});return out.filter(x=>x.km>0).sort((x,y)=>y.d.localeCompare(x.d))}
+function taxKm(){const L=kmDays(),T=sumA(L,x=>x.km),rate=+db.s.kmRate||0.88,claim=Math.min(T,5000)*rate,[a,b]=fyRange();
+ return `<p class="mu" style="margin:0 0 8px">Financial year ${dfmt(a)} to ${dfmt(b)}</p><div class="dhero"><div class="dh1"><span>Km this financial year</span><b>${T.toFixed(1)}</b><span>${L.length} day${L.length===1?'':'s'} logged</span></div><div class="dh2"><div><span>Cents per km claim</span><b>${fmt(claim)}</b></div><div><span>Rate per km</span><b>${fmt(rate)}</b></div></div></div>
+ <div class="card"><label style="margin-top:0">Rate per km ($)</label><input type="number" inputmode="decimal" step="0.01" value="${rate}" onchange="db.s.kmRate=+this.value||0.88;save();render()"><p class="mu" style="margin:6px 0 0">Check the current rate on ato.gov.au. The cents per km method covers up to 5,000 km a year.</p></div>
+ <button class="btn p full" onclick="kmOpen()">+ Add or fix a day</button>
+ ${L.length?`<div class="card" style="padding:0;overflow:hidden;margin-top:10px">${L.map((x,i)=>`<div class="nr" style="${i?'':'border-top:0'};cursor:pointer" onclick="kmOpen('${x.d}')"><span class="n">${dsh(x.d)}<div class="s">${x.src}</div></span><b>${x.km.toFixed(1)} km</b></div>`).join('')}</div><button class="btn full" style="margin-top:8px" onclick="kmCopy()">📋 Copy km log</button>`:'<p class="mu" style="margin-top:10px">No km yet. Km come from your route plans and the km you enter on each job. You can also add a day here.</p>'}`}
+function kmOpen(d){const kd=db.s.kmDay||{},cur0=d?(kd[d]!=null?kd[d]:(kmDays().find(x=>x.d===d)||{}).km||''):'';
+ const o=overlay(`<h3 style="margin:0 0 8px">${d?'Edit km for '+esc(dsh(d)):'Add km for a day'}</h3>${d?'':`<label>Date</label><input id="kmd" type="date" value="${today()}" max="${today()}">`}<label>Total km driven that day</label><input id="kmv" type="number" inputmode="decimal" value="${cur0===''?'':esc(cur0)}"><div class="grid" style="margin-top:12px"><button class="btn" id="kmx">Close</button><button class="btn p" id="kms">Save</button></div>`);
+ o.querySelector('#kmx').onclick=()=>o.remove();o.querySelector('#kms').onclick=()=>{const day=d||o.querySelector('#kmd').value,k=+o.querySelector('#kmv').value;if(!day||!(k>=0)){toast('Add the km first');return}db.s.kmDay=db.s.kmDay||{};db.s.kmDay[day]=Math.round(k*10)/10;save();o.remove();render()}}
+async function kmCopy(){const L=kmDays().slice().reverse();try{await navigator.clipboard.writeText('Km log '+fyRange().join(' to ')+'\n'+L.map(x=>x.d+'  '+x.km.toFixed(1)+' km').join('\n')+'\nTotal '+sumA(L,x=>x.km).toFixed(1)+' km');toast('Copied')}catch(e){toast('Copy is not allowed here')}}
+/* menus and buttons */
+{const _more=more;more=function(){const r=(i,t,s,f)=>`<div class="card row" onclick="${f}" style="cursor:pointer"><div><b>${i} ${t}</b><div class="mu">${s}</div></div><div class="r" style="font-size:22px;color:var(--mu)">›</div></div>`;return _more().replace('<h1>More</h1>','<h1>More</h1>'+r('💰','Profit per job','What each kind of job really earns you',"go('profit')")+r('🧾','Tax helpers','GST summary, receipts and km log',"go('tax')"))}}
+{const _r10=render;render=function(){_r10();try{if(v.n==='dash'){const p=document.querySelector('#app .dp');if(p&&!document.getElementById('pfb'))p.insertAdjacentHTML('afterend','<button class="btn full" id="pfb" style="margin:0 0 10px" onclick="go(\'profit\')">💰 Profit per job</button>');}
+ if(v.n==='profit'||v.n==='tax')document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.n==='more'));
+ if(v.n==='tax')phLoad(document)}catch(e){console.error(e)}}}
 
 /* van stock */
 function van(){return `<h1>🚐 Van stock</h1><p class="mu">Type what the van needs. It saves as you type.</p><textarea id="vant" rows="12" style="width:100%" placeholder="e.g.&#10;Exterior paint 10L white&#10;Caulk x6&#10;Sandpaper 120 grit" oninput="vanSave(this.value)">${esc(db.van||'')}</textarea><div class="grid" style="margin-top:10px"><button class="btn" onclick="copyText(db.van||'')">📋 Copy</button><button class="btn" onclick="shareText('Van stock',db.van||'')">📤 Share</button></div><button class="btn d full" style="margin-top:8px" onclick="vanClear()">🗑 Clear list</button><button class="btn full" style="margin-top:8px" onclick="go('mat')">Back to Materials</button>`}
