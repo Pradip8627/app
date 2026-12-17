@@ -166,7 +166,7 @@ nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
 .it{position:relative}.it>.grip.bar{position:absolute!important;right:7px;top:17px;width:26px!important;height:30px;min-height:0!important;margin:0!important;font-size:15px!important;opacity:.5;z-index:2}.it>.grip.bar+input,.it>.grip.bar+textarea{padding-right:38px}
 .skw{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.skb{display:flex;flex-wrap:wrap;gap:6px;padding:8px}.skb button{flex:1 1 auto;min-height:42px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font:inherit;font-weight:600;color:var(--tx);padding:0 10px}.skb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.skm{padding:0 10px 6px;color:var(--mu);font-size:14px}.skc{flex:1;min-height:0;overflow:auto;padding:0 8px;display:flex;justify-content:center}.skc canvas{width:100%;max-width:900px;height:auto;align-self:flex-start;border:1px solid var(--bd);border-radius:10px;background:#fff}.skp{position:absolute;left:8px;right:8px;bottom:78px;display:flex;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.skp[hidden]{display:none}.skp input{flex:1;min-width:0}.skf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 8px}
 .cfm>div[role=dialog]{max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-</style>
+.two{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.two>.bx .kv td:first-child{width:74px;min-width:74px;white-space:nowrap}select:not([multiple]){min-height:46px}.grip.bar{touch-action:none}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -494,7 +494,7 @@ async function textPdf(){toast('Making PDF…');const d=cur,ph=(d.phone||'').rep
   toast('This device cannot attach the PDF to a text. Sending the text only. Use Email to attach the PDF.');markSent();location.href='sms:'+ph+(ios?'&':'?')+'body='+encodeURIComponent(docMsg(d))}
  catch(e){toast('Could not make the PDF. Check your internet once, then try again.')}}
 async function sharePdf(noText){const b=$('#pdfb');if(b){b.disabled=true;b.textContent='Making PDF…'}
- try{const f=await makePdf(),first=(cur.client||'').trim().split(' ')[0]||'there',sg=db.s,text=sg.greet.replace('{name}',first).replace('{doc}',(cur.type==='invoice'?'invoice ':'quote ')+cur.num).replace(/\bbelow\b/i,'attached')+'\n\nKind regards,\n'+[sg.contact,sg.name,sg.phone].filter(Boolean).join('\n'),data=noText===true?{files:[f],title:em.su}:{files:[f],title:em.su,text};
+ try{const f=await makePdf(),first=gName(cur),sg=db.s,text=sg.greet.replace('{name}',first).replace('{doc}',(cur.type==='invoice'?'invoice ':'quote ')+cur.num).replace(/\bbelow\b/i,'attached')+'\n\nKind regards,\n'+[sg.contact,sg.name,sg.phone].filter(Boolean).join('\n'),data=noText===true?{files:[f],title:em.su}:{files:[f],title:em.su,text};
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share(data);markSent()}catch(e){if(!e||e.name!=='AbortError')throw e}}
   else{let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(x){}
    if(dl){await dl.save({filename:f.name,data:f});toast('PDF saved. Attach it in your email.')}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('PDF saved. Attach it in your email.')}gmailOpen()}}
@@ -539,7 +539,7 @@ async function emailPdf(){let m=null;try{m=window.claude?await claude.use('mcp')
  if(m)return gmailDraft(m);return emailShare()}
 function emailShare(){const d=cur,s=db.s,first=gName(d),msg=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sigTxt();em={to:d.email||'',su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:''};
  let ok=false;const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg).then(()=>{ok=true},()=>{}):Promise.resolve();
- const o=overlay('<p><b>Your email message is copied</b></p><p class="mu" id="esn">Next, choose Gmail. When it opens with the PDF attached, tap the message area and tap Paste. This keeps your lines and signature neat.</p><button class="btn p full" id="esc1">Continue</button><button class="btn full" id="esc2" style="margin-top:8px">Cancel</button>');
+ const o=overlay('<p><b>Your email message is copied</b></p><p style="margin:-4px 0 8px">To: <b>'+esc(d.email)+'</b></p><p class="mu" id="esn">Next, choose Gmail. When it opens with the PDF attached, tap the message area and tap Paste. This keeps your lines and signature neat.</p><button class="btn p full" id="esc1">Continue</button><button class="btn full" id="esc2" style="margin-top:8px">Cancel</button>');
  cp.then(()=>{if(!ok){const n=o.querySelector('#esn');if(n)n.textContent='Could not copy the message here. The message will be added to the email for you instead.';const t=o.querySelector('b');if(t)t.textContent='Ready to email'}});
  o.querySelector('#esc1').onclick=()=>{o.remove();sharePdf(ok)};o.querySelector('#esc2').onclick=()=>o.remove()}
 function nextNum(t){let n=+db.n[t]||1;const p=t==='quote'?'Q-':'INV-';while(db.docs.some(d=>d.num===p+String(n).padStart(4,'0')))n++;return p+String(n).padStart(4,'0')}
@@ -1159,7 +1159,7 @@ function homeTop(){const t=today(),h=new Date().getHours(),g=h<12?'Good morning'
  return `<h1 style="margin-bottom:0">${g}${nm?', '+esc(nm):''}</h1><p class="mu" style="margin:2px 0 0">${new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}</p><div class="ht"><button onclick="${sc('hjobs')}"><b>${n}</b><span>job${n===1?'':'s'} today</span></button><button class="${owed>0?'w':''}" onclick="ivf='unpaid';go('list','invoice')"><b>${fmt(owed)}</b><span>owed to you</span></button><button class="${att?'w':''}" onclick="${sc('hneed')}"><b>${att}</b><span>need attention</span></button></div>`}
 function needBlock(){const L=needItems(),M=8;return `<h2 id="hneed">Needs attention</h2>`+(L.length?`<div class="card" style="padding:0;overflow:hidden">${L.slice(0,M).map(x=>`<div class="nr"><span class="n">${esc(x.t)}<div class="s">${esc(x.s)}</div></span><button class="mini ${x.c}" onclick="${x.f}">${x.b}</button></div>`).join('')}</div>`+(L.length>M?`<p class="mu" style="margin:6px 0 0">+ ${L.length-M} more. Open Money to see them all.</p>`:''):'<p class="mu">✅ All caught up. Nothing needs your attention.</p>')}
 jlist=function(js,d,skip){const op=js.filter(j=>j.status!=='Done'&&j.id!==skip),dn=js.filter(j=>j.status==='Done');let h='';
- if(op.length)h+=`<div class="card" style="padding:0;overflow:hidden">`+op.map((j,i)=>{const x=!!sxp[j.id],cx=j.status==='Cancelled';return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div onclick="sxp['${j.id}']=!sxp['${j.id}'];render()" style="display:flex;gap:10px;align-items:center;padding:14px;cursor:pointer${cx?';opacity:.6':''}"><b style="min-width:68px;font-size:18px;color:var(--ac)">${j.from?tf(j.from):'All day'}</b><span style="flex:1;min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;${cx?'text-decoration:line-through':''}">${esc(j.title)}</span><span class="mu" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">${esc([j.client,suburb(j)].filter(Boolean).join(' · '))}</span></span>${!cx&&(j.site||'').trim()?`<a class="mini" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Directions" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${dirU(j)}">📍</a>`:''}<span class="mu">${x?'▲':'▼'}</span></div>${x?`<div style="padding:0 6px 6px">${jcard(j,d)}</div>`:''}</div>`}).join('')+`</div>`;
+ if(op.length)h+=`<div class="card" style="padding:0;overflow:hidden">`+op.map((j,i)=>{const x=!!sxp[j.id],cx=j.status==='Cancelled';return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div onclick="sxp['${j.id}']=!sxp['${j.id}'];render()" style="display:flex;gap:10px;align-items:center;padding:14px;cursor:pointer${cx?';opacity:.6':''}"><b style="min-width:68px;font-size:18px;color:var(--ac)">${j.from?tf(j.from):'All day'}</b><span style="flex:1;min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;${cx?'text-decoration:line-through':''}">${esc(j.title)}</span><span class="mu" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">${esc([j.client,suburb(j)].filter(Boolean).join(' · '))}</span></span><span class="mu">${x?'▲':'▼'}</span></div>${x?`<div style="padding:0 6px 6px">${jcard(j,d)}</div>`:''}</div>`}).join('')+`</div>`;
  if(dn.length){const o=!!cpo[d];h+=`<button class="cpb" onclick="cpo['${d}']=!cpo['${d}'];render()"><span>✅ Completed · ${dn.length}</span><span>${o?'▲':'▼'}</span></button>`+(o?dn.map(j=>jcard(j,d)).join(''):'')}
  return h};
 /* Email: open Gmail by itself once the draft with the PDF is ready */
@@ -1186,16 +1186,16 @@ function sortInit(box,items,rowOf,idf,key,done){if(items.length<2)return;
  ord.forEach(it=>{const r=rowOf(it),g=document.createElement('span');g.className='grip';g.textContent='⠿';g.title='Drag to move';g.setAttribute('aria-label','Drag to move');g.onclick=e=>e.stopPropagation();
   g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();try{g.setPointerCapture(e.pointerId)}catch(x){}
    const r0=it.getBoundingClientRect(),off=e.clientY-r0.top;let y=e.clientY,run=true;it.classList.add('dragging');
-   const place=()=>{it.style.transform='';const nt=it.getBoundingClientRect().top;it.style.transform='translateY('+(y-off-nt)+'px)'};
-   const step=()=>{if(!run)return;if(y<90)scrollBy(0,-12);else if(y>innerHeight-90)scrollBy(0,12);
+   const place=()=>{it.style.transform='';const br=box.getBoundingClientRect(),ir=it.getBoundingClientRect(),want=Math.max(br.top,Math.min(y-off,br.bottom-ir.height));it.style.transform='translateY('+(want-ir.top)+'px)'};
+   const step=()=>{if(!run)return;const bq=box.getBoundingClientRect();if(y<90&&bq.top<0)scrollBy(0,-10);else if(y>innerHeight-90&&bq.bottom>innerHeight)scrollBy(0,10);
     it.style.transform='';const h=it.getBoundingClientRect().height,c=y-off+h/2;let p=it.previousElementSibling,n=it.nextElementSibling;
     if(p){const b=p.getBoundingClientRect();if(c<b.top+b.height/2)box.insertBefore(it,p)}
     else{}
     n=it.nextElementSibling;if(n){const b=n.getBoundingClientRect();if(c>b.top+b.height/2)box.insertBefore(n,it)}
     place();requestAnimationFrame(step)};
-   const mv=ev=>{y=ev.clientY},up=()=>{run=false;g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);it.classList.remove('dragging');it.style.transform='';fix();
+   const mv=ev=>{y=ev.clientY},up=()=>{run=false;document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);it.classList.remove('dragging');it.style.transform='';fix();
     if(done){done([...box.children].filter(c=>c.dataset&&c.dataset.ix!=null).map(idf));return}const ids=[...box.children].map(idf),rest=(db.ord[key]||[]).filter(x=>ids.indexOf(x)<0);db.ord[key]=ids.concat(rest);save()};
-   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);requestAnimationFrame(step)};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);requestAnimationFrame(step)};
   r.insertBefore(g,r.firstChild)})}
 function sortAll(){
  if(v.n==='list'){const rows=[...document.querySelectorAll('.card.row[onclick^="openDoc("]')];
@@ -1504,6 +1504,39 @@ function lockCard(){const c=lkGet(),opts=[[0,'Every time I open the app'],[5,'Af
  const sel=()=>'<select id="lkm" '+(c?'onchange="lkSetMin(this.value)"':'')+'>'+opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===(c?+c.min:5)?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  return '<h2>App lock</h2><div class="card">'+(c?'<p style="margin:0 0 6px"><b>🔒 Lock is on for this device</b></p><label>Lock</label>'+sel()+'<button class="btn full" style="margin-top:10px" onclick="lkShow()">Lock now</button><label>Current passcode</label><input id="lkcur" type="password" inputmode="numeric" autocomplete="off"><label>New passcode (to change it)</label><input id="lkn1" type="password" inputmode="numeric" autocomplete="off"><div class="grid" style="margin-top:10px"><button class="btn p" onclick="lkChange(0)">Change</button><button class="btn" onclick="lkChange(1)">Turn off</button></div>'
  :'<p class="mu" style="margin:0 0 6px">Ask for a passcode when the app opens on this phone. Set it on each device you use.</p><label>New passcode</label><input id="lkp1" type="password" inputmode="numeric" autocomplete="off"><label>Repeat passcode</label><input id="lkp2" type="password" inputmode="numeric" autocomplete="off"><label>Lock</label>'+sel()+'<button class="btn p full" style="margin-top:10px" onclick="lkOn()">Turn on lock</button>')+'<p class="sm" style="margin:10px 0 0">Keep your passcode safe. It can’t be recovered. If you forget it, you can reset this device, which clears what is saved on it.</p></div>'}
+/* ===== v141 ===== */
+function parseLines(){return 0}
+{const _pe=parseEnq;parseEnq=function(t){const o=_pe(t);if(o.items.length)return o;
+ const T=String(t||'').replace(/\r/g,''),NZ=T.split('\n').map(x=>x.trim()).filter(Boolean),
+ RE_EM=/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i,RE_PH=/(?:\+?61[\s-]?|0)(?:4(?:[\s-]?\d){8}|[2378](?:[\s-]?\d){8})/g,
+ hd=/^(from|to|cc|bcc|date|sent|subject|reply-to)\s*:/i,gr=/^(hi|hello|hey|dear|good\s+(morning|afternoon|day|evening))\b/i,
+ lb=/^(?:tenant|occupant|resident|tenants?\s*name|contact\s*name|customer|client|agent|property\s*manager|pm|managing\s*agent|requested\s*by|agency|company|office|real\s*estate|managed\s*by|wo|w\/o|work\s*order|po|order|ref|reference|address|property|site|job\s*address|property\s*address|location|tel|telephone|phone|mobile|mob|ph|email|e-?mail|web|website|abn)\b\s*[:\-]/i,
+ fl=/^(thanks|thank you|many thanks|cheers|regards|kind regards|best regards|warm regards|sincerely|yours sincerely|please let (us|me) know|please call|please contact|let me know|if you have any|sent from my)/i,
+ so=NZ.findIndex(l=>/^(kind regards|best regards|warm regards|regards|many thanks|thanks|thank you|cheers|sincerely|yours sincerely)[,!.]*$/i.test(l));
+ let st=NZ.findIndex(l=>gr.test(l));if(st<0){let h=-1;NZ.forEach((l,i)=>{if(hd.test(l))h=i});st=h+1}
+ NZ.slice(st,so>=0?so:NZ.length).flatMap(l=>{if(gr.test(l)){const l0=l;l=l.replace(/^(?:hi|hello|hey|dear|good\s+\w+)\s+[A-Za-z']+\s*[,.!:]\s*/i,'');if(l===l0)l=l.replace(/^(?:hi|hello|hey)\s+(?:mate|there|team|guys|all)\b[,.!:]?\s*/i,'');if(l===l0)l=l.replace(/^(?:hi|hello|hey)\b[,.!:]?\s*/i,'')}l=l.replace(/\s*\b(thanks|thank you|cheers|please)\b[.! ]*$/i,'').replace(/^(?:can|could|would)\s+(?:you|u)\s+(?:please\s+)?|^please\s+/i,'');return l.length>90?l.split(/(?<=[.!?])\s+/):[l]}).forEach(l=>{l=l.trim();if(!l||/:$/.test(l)||hd.test(l)||gr.test(l)||lb.test(l)||fl.test(l)||RE_EM.test(l))return;
+  if((l.match(RE_PH)||[]).length&&l.replace(RE_PH,'').replace(/\W/g,'').length<12)return;
+  if(o.site&&l.indexOf(o.site)>=0&&l.length<o.site.length+14)return;
+  let x=l.replace(/^(?:works?(?:\s*required)?|scope(?:\s*of\s*works?)?|description|details|issue|job|request)\s*[:\-]\s*/i,'').trim(),pr=0;
+  const pm=/\$\s?([\d,]+(?:\.\d{1,2})?)\s*(?:\+\s*gst|inc\.?\s*gst|ex\.?\s*gst)?\s*$/i.exec(x);if(pm){pr=+pm[1].replace(/,/g,'');x=x.slice(0,pm.index)}
+  x=x.replace(/[\s\-–—:=]+$/,'').replace(/\.+$/,'').trim();if(x.length>3&&o.items.length<15)o.items.push({desc:x,qty:1,price:pr})});
+ return o}}
+function emailDesk(){const d=cur,s=db.s,su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,
+ body=(s.greet||'Hi {name},').replace('{name}',gName(d)).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt(),q=encodeURIComponent,
+ u='https://mail.google.com/mail/?view=cm&fs=1&authuser='+q(s.email||'')+'&to='+q(d.email)+'&su='+q(su)+'&body='+q(body);
+ let w=null;try{w=window.open('about:blank','_blank');if(w)w.document.write('<title>Gmail</title><p style="font:16px -apple-system,Arial;padding:24px">Preparing your email…</p>')}catch(e){w=null}
+ toast('Making the PDF…');
+ return makePdf(1.5,.78).then(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  markSent();if(w)w.location.href=u;else window.open(u,'_blank');
+  const o=overlay('<p><b>PDF saved: '+esc(f.name)+'</b></p><p class="mu">Gmail is open with your message. Click the paperclip in Gmail and choose the PDF from your Downloads folder, or drag the file into the email.</p><button class="btn p full" id="edk">OK</button>');o.querySelector('#edk').onclick=()=>o.remove()},
+  ()=>{try{w&&w.close()}catch(x){}toast('Could not make the PDF. Check your internet once, then try again.')})}
+{emailPdf=async function(){const d=cur;if(!d)return;if(!okEm(d.email)){toast('Add the client email first (tap Edit)');return}
+ let m=null;try{m=window.claude?await claude.use('mcp'):null}catch(e){}
+ if(m){window._gw=null;try{window._gw=window.open('about:blank','_blank');if(window._gw)window._gw.document.write('<title>Gmail</title><p style="font:16px -apple-system,Arial;padding:24px">Preparing your email with the PDF attached…</p>')}catch(e){window._gw=null}return gmailDraft(m)}
+ const ua=navigator.userAgent||'',mob=/iPhone|iPad|iPod|Android/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ can=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}));
+ if(mob&&can)return emailShare();return emailDesk()}}
+
 if(!CL&&lkGet())lkShow();
 if(CL)clientInit();else{render();fromEnquiry()}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
