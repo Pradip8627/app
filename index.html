@@ -1535,7 +1535,27 @@ function emailDesk(){const d=cur,s=db.s,su=(d.type==='invoice'?'Invoice ':'Quote
  if(m){window._gw=null;try{window._gw=window.open('about:blank','_blank');if(window._gw)window._gw.document.write('<title>Gmail</title><p style="font:16px -apple-system,Arial;padding:24px">Preparing your email with the PDF attached…</p>')}catch(e){window._gw=null}return gmailDraft(m)}
  const ua=navigator.userAgent||'',mob=/iPhone|iPad|iPod|Android/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  can=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}));
- if(mob&&can)return emailShare();return emailDesk()}}
+ if(mob&&can)return emailShareTo();if(mob)return emailPhone();return emailDesk()}}
+
+function emailPhone(){const d=cur,s=db.s,su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,
+ body=(s.greet||'Hi {name},').replace('{name}',gName(d)).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num)+'\n\n'+docText(d,true)+'\n\n'+sigTxt();
+ markSent();openMail(String(d.email).trim(),su,body)}
+/* agent email memory */
+db.coAgE=db.coAgE||{};
+function aeKey(d){const k=agKey(d),a=(d.agent||'').trim().toUpperCase();return k&&a?k+'|'+a:''}
+function aeFill(d){const k=aeKey(d);if(k&&!String(d.email||'').trim()&&db.coAgE[k]){d.email=db.coAgE[k];return true}return false}
+function aeShow(){if(!cur)return;const i=document.querySelector('input[oninput="cur.email=this.value"]');if(i&&cur.email&&i.value!==cur.email){i.value=cur.email;i.dispatchEvent(new Event('input',{bubbles:true}))}}
+{const _ar=agRemember;agRemember=function(d){_ar(d);const k=aeKey(d);if(k&&okEm(d.email)){db.coAgE=db.coAgE||{};db.coAgE[k]=String(d.email).trim().toLowerCase()}}}
+{const _sd8=saveDoc;saveDoc=function(){if(cur&&cur.type){if(!(cur.agent||'').trim()){const a=agFor(cur);if(a)cur.agent=a}aeFill(cur)}return _sd8()}}
+{const _r9=render;render=function(){if(cur&&cur.type&&(v.n==='edit'||v.n==='quick')){if(!(cur.agent||'').trim()){const a=agFor(cur);if(a)cur.agent=a}aeFill(cur)}_r9()}}
+{const _co=CO_SET['cur.co'];CO_SET['cur.co']=x=>{_co(x);if(aeFill(cur))aeShow()}}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute('oninput')==='cur.agent=this.value'&&cur&&cur.type){if(aeFill(cur))aeShow()}},false);
+
+function emailShareTo(){const d=cur,s=db.s,addr=String(d.email).trim();em={to:addr,su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:''};
+ let ok=false;const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(addr).then(()=>{ok=true},()=>{}):Promise.resolve();
+ const o=overlay('<p><b id="esh">Email address copied</b></p><p style="margin:-4px 0 8px;font-size:17px"><b>'+esc(addr)+'</b></p><p class="mu" id="esn">Next, choose Gmail. When it opens with the PDF attached, tap the To box and tap Paste.</p><button class="btn p full" id="esc1">Continue</button><button class="btn full" id="esc2" style="margin-top:8px">Cancel</button>');
+ cp.then(()=>{if(!ok){const h=o.querySelector('#esh');if(h)h.textContent='Email address';const n=o.querySelector('#esn');if(n)n.textContent='Could not copy it automatically. Press and hold the address above to copy it. Then tap Continue, choose Gmail, and paste it in the To box.'}});
+ o.querySelector('#esc1').onclick=()=>{o.remove();sharePdf(false)};o.querySelector('#esc2').onclick=()=>o.remove()}
 
 if(!CL&&lkGet())lkShow();
 if(CL)clientInit();else{render();fromEnquiry()}
