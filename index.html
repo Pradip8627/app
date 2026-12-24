@@ -1567,8 +1567,8 @@ const _nrm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),_dig=x=>Str
 function _rk(r,kind){let c=r.client,a=r.agent,p=r.phone;if(kind==='j'){const dd=db.docs.find(d=>d.num&&d.num===r.doc);if(dd){a=a||dd.agent;c=c||dd.client;p=p||dd.phone}p=p||jphone(r)}return{a:_nrm(a),c:_nrm(c),p:_dig(p).slice(-9)}}
 function isRepeat(kind,r){
  if(!r||db.s.rvSkip===false)return false;
- const k=_rk(r,kind),my=r.date||'';if(!k.a&&!k.c&&!k.p||!my)return false;
- const same=(o,kd)=>{const x=_rk(o,kd);return(k.a&&x.a===k.a)||(k.c&&x.c===k.c)||(k.p.length>=8&&x.p===k.p)};
+ const k=_rk(r,kind),my=r.date||'';if(!k.a&&!k.c&&!k.p&&!k.o||!my)return false;
+ const same=(o,kd)=>{const x=_rk(o,kd);return(k.a&&x.a===k.a)||(k.c&&x.c===k.c)||(k.p.length>=8&&x.p===k.p)||(k.o&&x.o===k.o)};
  const own=kind==='j'?jobInvDoc(r):null,qn=kind==='i'&&r.fromQ?(get(r.fromQ)||{}).num:'';
  for(const j of db.jobs){if(kind==='j'&&j.id===r.id)continue;if(j.status==='Cancelled')continue;
   if(kind==='i'&&((r.jobId&&j.id===r.jobId)||(j.doc&&(j.doc===r.num||(qn&&j.doc===qn)))||j.inv===r.id))continue;
@@ -1701,7 +1701,7 @@ function askAddr(go,focusSel){const o=overlay('<p><b>No address added</b></p><p 
 {const _sd=saveDoc;saveDoc=function(){const d=cur;if(d&&isAg(d)&&!String(d.site||'').trim()&&!d._ao){askAddr(()=>{d._ao=1;try{_sd()}finally{delete d._ao}},'#saddr');return}_sd()};
  const _sj=saveJ;saveJ=function(){const j=jc;if(j&&isAg(j)&&!String(j.site||'').trim()&&!j._ao){askAddr(()=>{j._ao=1;try{_sj()}finally{delete j._ao}},'#jaddr');return}_sj()}}
 {const st=document.createElement('style');st.textContent='input::placeholder,textarea::placeholder{color:var(--mu);opacity:.42;font-style:italic}';document.head.appendChild(st)}
-function sigUrlCard(){const s=db.s,u=s.sigUrl||'https://www.sydneyshine.com.au/assets/img/email-signature.png';return `<h2>Gmail signature picture</h2><div class="card"><p class="mu" style="margin-top:0">This is the picture with your handwritten name and the banner. Gmail adds pictures to a signature from a web address, so it works from your computer and shows on every client's device.</p>
+function sigUrlCard(){const s=db.s,u=s.sigUrl||'https://www.sydneyshine.com.au/assets/img/email-signature.png';return `<h2>Gmail signature picture</h2><div class="card"><p class="mu" style="margin-top:0">This is your email banner picture. Gmail adds pictures to a signature from a web address, so it works from your computer and shows on every client's device.</p>
  <label>Picture web address</label><input value="${esc(u)}" oninput="db.s.sigUrl=this.value.trim()" onchange="save()">
  <div class="grid" style="margin-top:8px"><button class="btn p" onclick="copyText(db.s.sigUrl||'${esc(u)}');toast('Address copied')">Copy address</button><a class="btn" target="_blank" rel="noopener" href="${esc(u)}">Open picture</a></div>
  <button class="btn full" style="margin-top:8px" onclick="saveBanner()">⬇ Save the picture to this device</button>
@@ -1709,6 +1709,15 @@ function sigUrlCard(){const s=db.s,u=s.sigUrl||'https://www.sydneyshine.com.au/a
 
 if(CL)clientInit();else{render();fromEnquiry()}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ===== v162: dismiss Needs attention items; company counts as repeat client ===== */
+function disMiss(k){k=decodeURIComponent(k);const m=/^laterGo\('([^']+)'\)$/.exec(k);if(m&&typeof laterSkip==='function'){laterSkip(m[1]);toast('Removed');return}db.dis=db.dis||{};db.dis[k]=Date.now();save();render();toast('Removed from the list')}
+function disReset(){db.dis={};save();render();toast('Restored')}
+{const _ni2=needItems;needItems=function(){const D=db.dis||{};return _ni2().filter(x=>!D[x.f])}}
+needBlock=function(){const L=needItems(),M=8,nd=Object.keys(db.dis||{}).length;return `<h2 id="hneed">Needs attention</h2>`+(L.length?`<div class="card" style="padding:0;overflow:hidden">${L.slice(0,M).map(x=>`<div class="nr"><span class="n">${esc(x.t)}<div class="s">${esc(x.s)}</div></span><button class="mini ${x.c}" onclick="${x.f}">${x.b}</button><button class="mini" aria-label="Remove from this list" title="Remove from this list" onclick="disMiss('${encodeURIComponent(x.f).replace(/'/g,'%27')}')">✕</button></div>`).join('')}</div>`+(L.length>M?`<p class="mu" style="margin:6px 0 0">+ ${L.length-M} more. Remove some with ✕ to see them.</p>`:''):'<p class="mu">✅ All caught up. Nothing needs your attention.</p>')+(nd?`<p class="mu" style="margin:8px 0 0;font-size:13px">${nd} removed. <a href="#" onclick="disReset();return false" style="color:var(--ac)">Bring them back</a></p>`:'')};
+/* repeat: same company counts too */
+{const _rk0=_rk;_rk=function(r,kind){const o=_rk0(r,kind);let co=r.co;if(!co&&kind==='j'){const dd=db.docs.find(d=>d.num&&d.num===r.doc);if(dd)co=dd.co}if(!co){const c=db.cust.find(x=>(x.name||'').trim().toLowerCase()===(r.client||'').trim().toLowerCase());if(c)co=c.co}o.o=_nrm(co);return o}}
+
 </script>
 </body>
 </html>
