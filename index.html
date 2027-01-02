@@ -1555,12 +1555,19 @@ function aeShow(){if(!cur)return;const i=document.querySelector('input[oninput="
 {const _co=CO_SET['cur.co'];CO_SET['cur.co']=x=>{_co(x);if(aeFill(cur))aeShow()}}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.getAttribute&&t.getAttribute('oninput')==='cur.agent=this.value'&&cur&&cur.type){if(aeFill(cur))aeShow()}},false);
 
-function emailShareTo(){const d=cur,s=db.s,addr=String(d.email).trim(),first=gName(d),sig=(s.phSigTxt!=null?s.phSigTxt:sigTxt()),
+function phFillMsg(d,s){const first=gName(d),g=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached');return g+(s.phGmSig?'':'\n\n'+(s.phSigTxt!=null?s.phSigTxt:sigTxt()))}
+function emailShareAttach(){const d=cur,s=db.s,addr=String(d.email).trim(),first=gName(d),sig=(s.phSigTxt!=null?s.phSigTxt:sigTxt()),
  msg=(s.greet||'Hi {name},').replace('{name}',first).replace('{doc}',(d.type==='invoice'?'invoice ':'quote ')+d.num).replace(/\bbelow\b/i,'attached')+'\n\n'+sig;em={to:addr,su:(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name,body:''};
  let ok=false;const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg).then(()=>{ok=true},()=>{}):Promise.resolve();
  const o=overlay('<p><b id="esh">Your email message is copied</b></p><p style="margin:-4px 0 4px">Send it to:</p><p style="margin:0 0 8px;font-size:17px"><b>'+esc(addr)+'</b></p><p class="mu" id="esn">1. Tap Continue and choose Gmail.<br>2. When Gmail opens with the PDF attached, tap the message area, then tap Paste. Your greeting, signature and disclaimer appear.<br>3. Tap the To box and type the address above.</p><button class="btn p full" id="esc1">Continue</button><button class="btn full" id="esc2" style="margin-top:8px">Cancel</button>');
  cp.then(()=>{if(!ok){const h=o.querySelector('#esh');if(h)h.textContent='Ready to email';const n=o.querySelector('#esn');if(n)n.innerHTML='Could not copy the message here, so it will be added to the email for you instead. Tap Continue, choose Gmail, then tap the To box and type the address above.'}});
  o.querySelector('#esc1').onclick=()=>{o.remove();sharePdf(ok)};o.querySelector('#esc2').onclick=()=>o.remove()}
+function emailShareTo(){const d=cur,s=db.s,addr=String(d.email).trim(),su=(d.type==='invoice'?'Invoice ':'Quote ')+d.num+' - '+s.name;
+ const o=overlay('<p><b>Email '+esc(d.type==='invoice'?'invoice':'quote')+' to</b></p><p style="margin:-4px 0 10px;font-size:17px"><b>'+esc(addr)+'</b></p><button class="btn p full" id="ef1">\uD83D\uDCE7 Open Gmail, everything filled in</button><p class="mu" style="margin:4px 0 12px">Gmail opens with the address, subject, greeting and signature already in. Attach the PDF with the paperclip (use button 2 first to save it).</p><button class="btn full" id="ef2">\uD83D\uDCC4 Save the PDF first (choose Save to Files)</button><button class="btn full" id="ef3" style="margin-top:8px">\uD83D\uDCCE Attach the PDF automatically instead (paste message)</button><button class="btn full" id="ef4" style="margin-top:8px">Cancel</button>');
+ o.querySelector('#ef1').onclick=()=>{o.remove();markSent();openMail(addr,su,phFillMsg(d,s))};
+ o.querySelector('#ef2').onclick=()=>{em={to:addr,su,body:''};sharePdf(true)};
+ o.querySelector('#ef3').onclick=()=>{o.remove();emailShareAttach()};
+ o.querySelector('#ef4').onclick=()=>o.remove()}
 
 /* ===== v144 ===== */
 /* review: skip repeat clients, editable texts */
@@ -1594,6 +1601,7 @@ function phSigCard(){const s=db.s,t=s.phSigTxt!=null?s.phSigTxt:sigTxt();return 
  <button class="btn full" style="margin-top:8px" onclick="db.s.phSigTxt=null;save();render();toast('Back to your email signature')">Reset to my email signature</button>
  <p class="mu"><b>One-time steps on the iPhone:</b><br>1. Open the Gmail app, tap ☰ then Settings.<br>2. Tap info@sydneyshine.com.au, then Signature settings.<br>3. Turn Mobile signature on, tap the box and Paste. Tap Save.</p>
  <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" style="width:22px;min-height:22px" ${s.phBanner===false?'':'checked'} onchange="db.s.phBanner=this.checked;save()"> Also attach the banner picture when sharing from iPhone</label>
+ <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" style="width:22px;min-height:22px" ${s.phGmSig?'checked':''} onchange="db.s.phGmSig=this.checked;save()"> When Email opens Gmail filled in, Gmail adds my signature (tick this only if you see the signature twice)</label>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:22px;min-height:22px" ${s.phSigOn?'checked':''} onchange="db.s.phSigOn=this.checked;save()"> Also put a short signature in the shared message (only if you do not use a Gmail signature)</label></div>`}
 function revSetCard(){const s=db.s;return `<h2>Google review request</h2><div class="card"><p class="mu" style="margin-top:0">The text sent to a new client after a job. Use {name}, {business}, {link} and {signature}.</p>
  <label style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" style="width:22px;min-height:22px" ${s.rvSkip===false?'':'checked'} onchange="db.s.rvSkip=this.checked;save()"> Do not ask repeat clients (same agent or client as an earlier job)</label>
